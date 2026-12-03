@@ -381,7 +381,8 @@ View agregasi yang di-query langsung oleh halaman `/rekomendasi-aki`, menggabung
 | `content` | `text` | NO | — | Konten HTML dari editor TipTap |
 | `excerpt` | `text` | YES | — | Ringkasan singkat artikel |
 | `featured_image` | `text` | YES | — | URL gambar utama artikel |
-| `tags` | `text[]` | YES | `'{}'::text[]` | Array tag / kategori |
+| `kategori` | `text` | YES | `'Umum'` | Kategori tunggal artikel (untuk grouping & filter) |
+| `tags` | `text[]` | YES | `'{}'::text[]` | Array tag / keyword SEO |
 | `status` | `text` | YES | `'draft'` | `CHECK (status IN ('draft', 'published', 'archived'))` |
 | `view_count` | `integer` | YES | `0` | Jumlah pembaca |
 | `published_at` | `timestamptz` | YES | — | Waktu publikasi |

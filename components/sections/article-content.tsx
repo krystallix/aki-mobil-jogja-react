@@ -98,7 +98,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
         },
     ];
 
-    const category = article.tags?.[0] || 'ARTIKEL';
+    const category = article.kategori?.trim() || article.tags?.[0] || 'ARTIKEL';
 
     return (
         <div className="min-h-screen bg-background">
@@ -322,7 +322,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                                                     {rel.title}
                                                 </h4>
                                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-                                                    {rel.tags?.[0] || 'Artikel'}
+                                                    {rel.kategori?.trim() || rel.tags?.[0] || 'Artikel'}
                                                 </p>
                                             </div>
                                         </Link>

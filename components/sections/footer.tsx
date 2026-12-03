@@ -202,7 +202,7 @@ export default function Footer() {
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <span className="text-[10px] text-white/40 uppercase tracking-wider block mb-0.5">
-                                                {post.tags?.[0] || 'ARTIKEL'}
+                                                {post.kategori?.trim() || 'Umum'}
                                             </span>
                                             <h4 className="text-white/80 group-hover:text-white font-medium text-xs leading-snug line-clamp-2 transition-colors">
                                                 {post.title}

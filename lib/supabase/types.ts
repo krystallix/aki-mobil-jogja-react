@@ -45,6 +45,7 @@ export interface ArticleData {
     content: string
     excerpt: string | null
     featured_image: string | null
+    kategori?: string | null
     tags: string[]
     status: 'draft' | 'published' | 'archived'
     published_at?: string | null
@@ -54,6 +55,7 @@ export interface ArticleData {
 export interface ArticleFilters {
     status?: 'draft' | 'published' | 'archived'
     searchQuery?: string
+    kategori?: string
     tag?: string
     limit?: number
     page?: number

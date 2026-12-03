@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import HomeLayout from "@/components/layouts/home-layout";
 import ArticleList from "@/components/sections/article-list";
@@ -76,9 +77,6 @@ export default async function ArtikelPage() {
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                         className="max-w-2xl"
                     >
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2.5">
-                            Artikel &amp; Panduan
-                        </p>
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-foreground text-balance leading-[1.08]">
                             Artikel &amp; Tips Terbaru
                         </h1>
@@ -90,7 +88,9 @@ export default async function ArtikelPage() {
             </div>
 
             <div className="pb-16 lg:pb-20">
-                <ArticleList initialArticles={articles as any[]} />
+                <Suspense fallback={<div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-10 text-sm text-muted-foreground">Memuat artikel...</div>}>
+                    <ArticleList initialArticles={articles as any[]} />
+                </Suspense>
             </div>
         </HomeLayout>
     );
