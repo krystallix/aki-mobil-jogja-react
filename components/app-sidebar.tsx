@@ -88,7 +88,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               href="/"
               className="flex items-center gap-3 p-1.5 rounded-xl transition-all hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
             >
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-[0_2px_8px_rgba(79,70,229,0.25)] shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                 S
               </div>
               <div className="flex flex-col min-w-0">

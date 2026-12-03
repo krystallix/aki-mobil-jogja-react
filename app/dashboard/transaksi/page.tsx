@@ -732,7 +732,7 @@ export default function TransaksiPage() {
                                                 {tx.id.split('-').pop()} • {new Date(tx.created_at!).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}
                                             </p>
                                             {getWarrantyInfo(tx) && (
-                                                <span className={`text-[9px] px-1.5 py-0.2 rounded font-medium ${getWarrantyInfo(tx)?.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-neutral-100 text-neutral-500'}`}>
+                                                <span className={`text-[9px] px-1.5 py-0.2 rounded font-medium ${getWarrantyInfo(tx)?.active ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-neutral-100 text-neutral-500'}`}>
                                                     {getWarrantyInfo(tx)?.active ? `${getWarrantyInfo(tx)?.days} Days` : 'Expired'}
                                                 </span>
                                             )}
@@ -997,8 +997,8 @@ export default function TransaksiPage() {
                                                                 setIsProdOpen(false);
                                                             }}
                                                         >
-                                                            <div className="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20"><Plus className="w-3 h-3 text-emerald-600" /></div>
-                                                            <p className="text-xs font-extrabold text-emerald-600">Tambah Kustom "{prodSearch || 'Produk Baru'}"</p>
+                                                            <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20"><Plus className="w-3 h-3 text-primary" /></div>
+                                                            <p className="text-xs font-extrabold text-primary">Tambah Kustom "{prodSearch || 'Produk Baru'}"</p>
                                                         </div>
                                                         {filteredProducts.map(p => (
                                                             <div
@@ -1076,12 +1076,12 @@ export default function TransaksiPage() {
                                                                     </div>
                                                                     <div className="col-span-2 md:col-span-1 flex flex-col">
                                                                         <Label className="text-[10px] font-bold uppercase text-muted-foreground mb-1.5 block">Harga Modal Satuan (Rp)</Label>
-                                                                        <Input type="number" value={item.harga_modal} onChange={(e) => handleUpdateItemModal(idx, parseInt(e.target.value) || 0)} className="h-10 font-mono text-sm font-bold bg-background text-orange-600" />
+                                                                        <Input type="number" value={item.harga_modal} onChange={(e) => handleUpdateItemModal(idx, parseInt(e.target.value) || 0)} className="h-10 font-mono text-sm font-bold bg-background text-foreground" />
                                                                     </div>
                                                                     {formData.tipe === 'tukar_tambah' && (
                                                                         <div className="col-span-2 md:col-span-1 flex flex-col">
                                                                             <Label className="text-[10px] font-bold uppercase text-muted-foreground mb-1.5 block">Nilai Aki Lama (Rp)</Label>
-                                                                            <Input type="number" value={item.nilai_aki_lama || 0} onChange={(e) => handleUpdateItemNilaiAkiLama(idx, parseInt(e.target.value) || 0)} className="h-10 font-mono text-sm font-bold bg-background text-emerald-600" />
+                                                                            <Input type="number" value={item.nilai_aki_lama || 0} onChange={(e) => handleUpdateItemNilaiAkiLama(idx, parseInt(e.target.value) || 0)} className="h-10 font-mono text-sm font-bold bg-background text-primary" />
                                                                         </div>
                                                                     )}
                                                                     <div className={`col-span-2 ${formData.tipe === 'tukar_tambah' ? 'md:col-span-1' : 'md:col-span-2'}`}>
@@ -1104,8 +1104,8 @@ export default function TransaksiPage() {
                                     <div id="invoice-preview" className="xl:col-span-7 flex flex-col items-center sticky top-6 z-0 scroll-mt-20">
                                         {/* Warranty Banner */}
                                         {mainWarrantyItem && mainWarrantyItem.warranty && (
-                                            <div className={`w-full mb-3 px-5 py-3.5 rounded-xl flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300' : 'bg-red-50 border-red-200 text-red-900 dark:bg-red-950/40 dark:border-red-800 dark:text-red-300'}`}>
-                                                {mainWarrantyItem.warranty.isActive ? <ShieldCheck className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" /> : <ShieldAlert className="w-5 h-5 shrink-0 text-red-600 dark:text-red-400" />}
+                                            <div className={`w-full mb-3 px-5 py-3.5 rounded-xl flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-primary/5 border-primary/20 text-foreground' : 'bg-destructive/10 border-destructive/20 text-destructive'}`}>
+                                                {mainWarrantyItem.warranty.isActive ? <ShieldCheck className="w-5 h-5 shrink-0 text-primary" /> : <ShieldAlert className="w-5 h-5 shrink-0 text-destructive" />}
                                                 <div>
                                                     <p className="text-xs sm:text-sm font-bold">
                                                         {mainWarrantyItem.warranty.isActive ? 'Garansi Aktif' : 'Garansi Berakhir'}
@@ -1129,7 +1129,7 @@ export default function TransaksiPage() {
                                                 <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.02] select-none z-0 overflow-hidden">
                                                     <div className="flex flex-wrap gap-x-8 gap-y-12 w-[200%] h-[200%] -rotate-45 justify-center items-center">
                                                         {Array.from({ length: 400 }).map((_, i) => (
-                                                            <span key={i} className="text-lg font-black uppercase whitespace-nowrap text-[#0f3460]">Siswanto Aki</span>
+                                                            <span key={i} className="text-lg font-black uppercase whitespace-nowrap text-neutral-950">Siswanto Aki</span>
                                                         ))}
                                                     </div>
                                                 </div>
@@ -1137,11 +1137,11 @@ export default function TransaksiPage() {
                                                 <div className="relative z-10">
                                                     {/* Warranty Banner inside Preview Canvas */}
                                                     {mainWarrantyItem && mainWarrantyItem.warranty && (
-                                                        <div className={`mb-8 p-4 rounded-lg flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}`}>
+                                                        <div className={`mb-8 p-4 rounded-lg flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-primary/5 border-primary/20 text-foreground' : 'bg-destructive/10 border-destructive/20 text-destructive'}`}>
                                                             {mainWarrantyItem.warranty.isActive ? (
-                                                                <ShieldCheck className="w-6 h-6 shrink-0 text-emerald-600" />
+                                                                <ShieldCheck className="w-6 h-6 shrink-0 text-primary" />
                                                             ) : (
-                                                                <ShieldAlert className="w-6 h-6 shrink-0 text-red-600" />
+                                                                <ShieldAlert className="w-6 h-6 shrink-0 text-destructive" />
                                                             )}
                                                             <div>
                                                                 <p className="text-sm font-bold">
@@ -1160,15 +1160,15 @@ export default function TransaksiPage() {
                                                     <div className="flex flex-col sm:flex-row justify-between items-start gap-6 sm:gap-0 mb-8 sm:mb-12">
                                                         <div>
                                                             <div className="flex items-center gap-3 mb-4">
-                                                                <div className="w-8 h-8 bg-[#0f3460] rounded-lg flex items-center justify-center shrink-0">
+                                                                <div className="w-8 h-8 bg-neutral-950 rounded-lg flex items-center justify-center shrink-0">
                                                                     <img src="/logo-light.svg" alt="Siswanto Aki" className="w-7 h-7 object-contain" />
                                                                 </div>
-                                                                <h2 className="text-2xl font-black text-[#0f3460]">Siswanto Aki</h2>
+                                                                <h2 className="text-2xl font-black text-neutral-950">Siswanto Aki</h2>
                                                             </div>
                                                             <p className="text-xs text-gray-500 font-medium leading-relaxed">Kanggotan 21, Pleret, Bantul<br />Yogyakarta, 55791<br />0813-5400-7400 / 0882-2796-8449</p>
                                                         </div>
                                                         <div className="w-full sm:w-64">
-                                                            <div className="bg-[#0f3460] text-white rounded-t-sm p-3">
+                                                            <div className="bg-neutral-950 text-white rounded-t-sm p-3">
                                                                 <h3 className="text-lg font-bold">Invoice #{formData.id?.split('-').pop() || 'NEW'}</h3>
                                                             </div>
                                                             <div className="bg-gray-50 p-3 grid grid-cols-2 gap-y-2 text-xs text-gray-600 font-medium">
@@ -1179,7 +1179,7 @@ export default function TransaksiPage() {
                                                                 <span>Status</span>
                                                                 <span className="text-right text-gray-900 uppercase">{formData.status}</span>
                                                             </div>
-                                                            <div className="bg-[#0f3460] text-white p-3 rounded-b-sm flex justify-between items-center font-bold">
+                                                            <div className="bg-neutral-950 text-white p-3 rounded-b-sm flex justify-between items-center font-bold">
                                                                 <span>Total</span>
                                                                 <span className="text-lg">{formatRupiah(currentTotal)}</span>
                                                             </div>
@@ -1188,7 +1188,7 @@ export default function TransaksiPage() {
 
                                                     {/* Recipient */}
                                                     <div className="mb-8 sm:mb-10">
-                                                        <p className="text-[10px] font-bold text-[#0f3460] uppercase tracking-widest mb-1.5">Pelanggan:</p>
+                                                        <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">Pelanggan:</p>
                                                         <h4 className="text-xl font-bold text-gray-900 mb-1">{formData.customer_nama || 'Nama Pelanggan'}</h4>
                                                         <p className="text-sm text-gray-500">{formData.customer_no_hp || '-'}</p>
                                                         <p className="text-sm text-gray-500 max-w-[250px]">{formData.customer_alamat || '-'}</p>
@@ -1198,7 +1198,7 @@ export default function TransaksiPage() {
                                                     <div className="mb-8 sm:mb-10 overflow-hidden">
                                                         {/* Mobile Card List View (No horizontal scroll) */}
                                                         <div className="sm:hidden space-y-2.5">
-                                                            <div className="bg-[#0f3460] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm">
+                                                            <div className="bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm">
                                                                 Produk / Layanan
                                                             </div>
                                                             {formItems.map((item, idx) => (
@@ -1208,7 +1208,7 @@ export default function TransaksiPage() {
                                                                             <p className="text-xs font-bold text-gray-900">{item.nama_produk}</p>
                                                                             <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
                                                                         </div>
-                                                                        <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
+                                                                        <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                                             {item.kondisi || 'baru'}
                                                                         </span>
                                                                     </div>
@@ -1235,7 +1235,7 @@ export default function TransaksiPage() {
                                                         {/* Desktop / Tablet Table View */}
                                                         <div className="hidden sm:block">
                                                             <table className="w-full text-left border-collapse">
-                                                                <thead className="bg-[#0f3460] text-white text-[10px] font-bold uppercase tracking-wider">
+                                                                <thead className="bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider">
                                                                     <tr>
                                                                         <th className="py-2.5 px-4 rounded-tl-sm">Produk / Layanan</th>
                                                                         <th className="py-2.5 px-4 text-center">Qty.</th>
@@ -1249,7 +1249,7 @@ export default function TransaksiPage() {
                                                                             <td className="py-4 px-4">
                                                                                 <div className="flex items-center gap-2">
                                                                                     <p className="text-sm font-bold text-gray-900">{item.nama_produk}</p>
-                                                                                    <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase border ${item.kondisi === 'bekas' ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
+                                                                                    <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                                                         {item.kondisi || 'baru'}
                                                                                     </span>
                                                                                 </div>
@@ -1302,7 +1302,7 @@ export default function TransaksiPage() {
                                                                     <span className="font-bold">-{formatRupiah(formData.diskon)}</span>
                                                                 </div>
                                                             ) : null}
-                                                            <div className="flex justify-between py-3 mt-1 border-t border-gray-200 text-lg font-bold text-[#0f3460]">
+                                                            <div className="flex justify-between py-3 mt-1 border-t border-border text-lg font-bold text-primary tabular-nums">
                                                                 <span>Total</span>
                                                                 <span>{formatRupiah(currentTotal)}</span>
                                                             </div>
@@ -1338,7 +1338,7 @@ export default function TransaksiPage() {
                     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', opacity: 0.02, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', width: '200%', height: '200%', transform: 'rotate(-45deg)', justifyContent: 'center', alignItems: 'center' }}>
                             {Array.from({ length: 200 }).map((_, i) => (
-                                <span key={i} style={{ fontSize: '18px', fontWeight: 900, textTransform: 'uppercase', whiteSpace: 'nowrap', color: '#0f3460' }}>Siswanto Aki</span>
+                                <span key={i} style={{ fontSize: '18px', fontWeight: 900, textTransform: 'uppercase', whiteSpace: 'nowrap', color: '#0a0a0a' }}>Siswanto Aki</span>
                             ))}
                         </div>
                     </div>
@@ -1377,15 +1377,15 @@ export default function TransaksiPage() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '48px' }}>
                             <div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                                    <div style={{ width: '32px', height: '32px', background: '#0f3460', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                    <div style={{ width: '32px', height: '32px', background: '#0a0a0a', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         <img src="/logo-light.svg" alt="Logo" style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
                                     </div>
-                                    <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f3460', margin: 0 }}>Siswanto Aki</h2>
+                                    <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0a0a0a', margin: 0 }}>Siswanto Aki</h2>
                                 </div>
                                 <p style={{ fontSize: '12px', color: '#6b7280', lineHeight: '1.6', margin: 0 }}>Kanggotan 21, Pleret, Bantul<br />Yogyakarta, 55791<br />0813-5400-7400 / 0882-2796-8449</p>
                             </div>
                             <div style={{ width: '256px' }}>
-                                <div style={{ background: '#0f3460', color: 'white', padding: '12px', borderRadius: '4px 4px 0 0' }}>
+                                <div style={{ background: '#0a0a0a', color: 'white', padding: '12px', borderRadius: '4px 4px 0 0' }}>
                                     <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>Invoice #{formData.id?.split('-').pop() || 'NEW'}</h3>
                                 </div>
                                 <div style={{ background: '#f9fafb', padding: '12px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '12px', color: '#4b5563' }}>
@@ -1396,7 +1396,7 @@ export default function TransaksiPage() {
                                     <span>Status</span>
                                     <span style={{ textAlign: 'right', color: '#111827', textTransform: 'uppercase' }}>{formData.status}</span>
                                 </div>
-                                <div style={{ background: '#0f3460', color: 'white', padding: '12px', borderRadius: '0 0 4px 4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700 }}>
+                                <div style={{ background: '#0a0a0a', color: 'white', padding: '12px', borderRadius: '0 0 4px 4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700 }}>
                                     <span>Total</span>
                                     <span style={{ fontSize: '18px' }}>{formatRupiah(currentTotal)}</span>
                                 </div>
@@ -1405,7 +1405,7 @@ export default function TransaksiPage() {
 
                         {/* Recipient */}
                         <div style={{ marginBottom: '40px' }}>
-                            <p style={{ fontSize: '10px', fontWeight: 700, color: '#0f3460', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '6px' }}>Pelanggan:</p>
+                            <p style={{ fontSize: '10px', fontWeight: 700, color: '#0a0a0a', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '6px' }}>Pelanggan:</p>
                             <h4 style={{ fontSize: '20px', fontWeight: 700, color: '#111827', margin: '0 0 4px' }}>{formData.customer_nama || 'Nama Pelanggan'}</h4>
                             <p style={{ fontSize: '14px', color: '#6b7280', margin: '0 0 2px' }}>{formData.customer_no_hp || '-'}</p>
                             <p style={{ fontSize: '14px', color: '#6b7280', margin: 0 }}>{formData.customer_alamat || '-'}</p>
@@ -1415,7 +1415,7 @@ export default function TransaksiPage() {
                         <div style={{ marginBottom: '40px' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
                                 <thead>
-                                    <tr style={{ background: '#0f3460', color: 'white' }}>
+                                    <tr style={{ background: '#0a0a0a', color: 'white' }}>
                                         <th style={{ padding: '10px 16px', textAlign: 'left', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Produk / Layanan</th>
                                         <th style={{ padding: '10px 16px', textAlign: 'center', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Qty.</th>
                                         <th style={{ padding: '10px 16px', textAlign: 'right', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Harga Unit</th>
@@ -1428,7 +1428,7 @@ export default function TransaksiPage() {
                                             <td style={{ padding: '16px' }}>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                                                     <span style={{ fontWeight: 700, color: '#111827' }}>{item.nama_produk}</span>
-                                                    <span style={{ fontSize: '8px', padding: '2px 4px', borderRadius: '3px', fontWeight: 900, textTransform: 'uppercase', border: '1px solid', background: item.kondisi === 'bekas' ? '#fffbeb' : '#f0fdf4', borderColor: item.kondisi === 'bekas' ? '#fcd34d' : '#86efac', color: item.kondisi === 'bekas' ? '#92400e' : '#166534' }}>{item.kondisi || 'baru'}</span>
+                                                    <span style={{ fontSize: '8px', padding: '2px 4px', borderRadius: '3px', fontWeight: 900, textTransform: 'uppercase', border: '1px solid', background: item.kondisi === 'bekas' ? '#f5f5f5' : '#0a0a0a', borderColor: item.kondisi === 'bekas' ? '#d4d4d4' : '#0a0a0a', color: item.kondisi === 'bekas' ? '#404040' : '#ffffff' }}>{item.kondisi || 'baru'}</span>
                                                 </div>
                                                 <span style={{ fontSize: '12px', color: '#6b7280' }}>{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</span>
                                             </td>
@@ -1479,7 +1479,7 @@ export default function TransaksiPage() {
                                         <span style={{ fontWeight: 700 }}>-{formatRupiah(formData.diskon)}</span>
                                     </div>
                                 ) : null}
-                                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderTop: '1px solid #e5e7eb', marginTop: '4px', fontSize: '18px', fontWeight: 700, color: '#0f3460' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderTop: '1px solid #e5e7eb', marginTop: '4px', fontSize: '18px', fontWeight: 700, color: '#0a0a0a' }}>
                                     <span>Total</span>
                                     <span>{formatRupiah(currentTotal)}</span>
                                 </div>

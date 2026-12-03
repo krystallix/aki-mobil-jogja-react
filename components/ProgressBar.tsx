@@ -18,7 +18,7 @@ export default function ProgressBarProvider({ children }: { children: React.Reac
   return (
     <>
       <LoadingBar
-        color="#6366f1"
+        color="#0a0a0a"
         progress={progress}
         onLoaderFinished={() => setProgress(0)}
       />

@@ -123,7 +123,6 @@ export default async function Page() {
             <SiteHeader />
             <SpeedInsights />
             <HeroSection />
-            <BenefitsSection />
             <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>}>
                 <CatalogSection
                     initialCategories={categories}
@@ -132,6 +131,7 @@ export default async function Page() {
                     initialProducts={products}
                 />
             </Suspense>
+            <BenefitsSection />
             <FaqSections />
             <Footer />
         </>

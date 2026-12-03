@@ -43,9 +43,9 @@ function BatteryBadge({ code, ah, type }: { code: string | null; ah: number | nu
     if (!code) return <span className="text-muted-foreground/50 text-xs lg:text-sm font-medium">—</span>;
 
     const styles: Record<typeof type, string> = {
-        standard: "bg-indigo-600 text-white border-transparent hover:bg-indigo-700",
-        upgrade: "bg-amber-500 text-white border-transparent hover:bg-amber-600",
-        calcium: "bg-emerald-600 text-white border-transparent hover:bg-emerald-700",
+        standard: "bg-neutral-950 text-white border-transparent hover:bg-neutral-800",
+        upgrade: "bg-primary text-primary-foreground border-transparent hover:bg-primary/90",
+        calcium: "bg-neutral-200 text-neutral-900 border-transparent hover:bg-neutral-300",
     };
 
     return (
@@ -293,20 +293,20 @@ export default function RekomendasiAkiClient({ initialData = [] }: { initialData
                                     <th className="px-3 py-2 lg:px-6 lg:py-4 text-left font-bold text-muted-foreground whitespace-nowrap uppercase tracking-wider text-[9px] lg:text-[10px]">Kendaraan</th>
                                     <th className="px-3 py-2 lg:px-6 lg:py-4 text-left font-bold text-muted-foreground whitespace-nowrap uppercase tracking-wider text-[9px] lg:text-[10px]">Tahun</th>
                                     <th className="px-3 py-2 lg:px-6 lg:py-4 text-left font-bold whitespace-nowrap">
-                                        <span className="flex items-center gap-1 lg:gap-1.5 text-indigo-700 dark:text-indigo-400 uppercase tracking-wider text-[9px] lg:text-[10px]">
-                                            <div className="p-0.5 lg:p-1 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"><Battery className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-indigo-600" /></div>
+                                        <span className="flex items-center gap-1 lg:gap-1.5 text-foreground uppercase tracking-wider text-[9px] lg:text-[10px]">
+                                            <div className="p-0.5 lg:p-1 rounded bg-muted border border-border"><Battery className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-foreground" /></div>
                                             Standar
                                         </span>
                                     </th>
                                     <th className="px-3 py-2 lg:px-6 lg:py-4 text-left font-bold whitespace-nowrap">
-                                        <span className="flex items-center gap-1 lg:gap-1.5 text-amber-700 dark:text-amber-400 uppercase tracking-wider text-[9px] lg:text-[10px]">
-                                            <div className="p-0.5 lg:p-1 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"><Zap className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-amber-600" /></div>
+                                        <span className="flex items-center gap-1 lg:gap-1.5 text-primary uppercase tracking-wider text-[9px] lg:text-[10px]">
+                                            <div className="p-0.5 lg:p-1 rounded bg-primary/10 border border-primary/20"><Zap className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-primary" /></div>
                                             Upgrade
                                         </span>
                                     </th>
                                     <th className="px-3 py-2 lg:px-6 lg:py-4 text-left font-bold whitespace-nowrap">
-                                        <span className="flex items-center gap-1 lg:gap-1.5 text-emerald-700 dark:text-emerald-400 uppercase tracking-wider text-[9px] lg:text-[10px]">
-                                            <div className="p-0.5 lg:p-1 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700"><Shield className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-emerald-600" /></div>
+                                        <span className="flex items-center gap-1 lg:gap-1.5 text-muted-foreground uppercase tracking-wider text-[9px] lg:text-[10px]">
+                                            <div className="p-0.5 lg:p-1 rounded bg-muted border border-border"><Shield className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5 text-muted-foreground" /></div>
                                             Upgrade Lanjutan
                                         </span>
                                     </th>
@@ -404,7 +404,7 @@ export default function RekomendasiAkiClient({ initialData = [] }: { initialData
             )}
 
             {/* Contextual WhatsApp CTA */}
-            <div className="mt-6 rounded-2xl border border-green-600/20 bg-green-600/5 p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="mt-6 rounded-2xl border border-border bg-muted/40 p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                     <h2 className="text-base lg:text-lg font-bold text-foreground">
                         Sudah ketemu tipe aki mobilmu atau masih ragu?
@@ -423,7 +423,7 @@ export default function RekomendasiAkiClient({ initialData = [] }: { initialData
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-xs lg:text-sm transition-all hover:scale-[1.02] w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs lg:text-sm transition-all hover:scale-[1.02] w-full sm:w-auto"
                 >
                     <FaWhatsapp className="w-4 h-4" />
                     Tanya Harga &amp; Stok via WA

@@ -74,13 +74,13 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
     const shareLinks = [
         {
             label: "WhatsApp",
-            icon: <FaWhatsapp className="h-4 w-4 text-emerald-500" />,
+            icon: <FaWhatsapp className="h-4 w-4 text-foreground" />,
             href: () =>
                 `https://wa.me/?text=${encodeURIComponent(`${shareCaption}\n${window.location.href}`)}`,
         },
         {
             label: "Facebook",
-            icon: <FaFacebookF className="h-4 w-4 text-blue-600" />,
+            icon: <FaFacebookF className="h-4 w-4 text-foreground" />,
             href: () =>
                 `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`,
         },
@@ -92,7 +92,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
         },
         {
             label: "Telegram",
-            icon: <FaTelegramPlane className="h-4 w-4 text-sky-500" />,
+            icon: <FaTelegramPlane className="h-4 w-4 text-foreground" />,
             href: () =>
                 `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareCaption)}`,
         },
@@ -191,7 +191,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                                             className="rounded-lg cursor-pointer gap-2.5 py-2 text-muted-foreground"
                                         >
                                             {copied ? (
-                                                <Check className="h-4 w-4 text-emerald-500" />
+                                                <Check className="h-4 w-4 text-primary" />
                                             ) : (
                                                 <Link2 className="h-4 w-4" />
                                             )}
@@ -220,7 +220,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                                     className="object-cover"
                                     priority
                                 />
-                                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-100" />
+                                <div className="hidden" />
                             </div>
                         )}
 
@@ -258,28 +258,17 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                         )}
 
                         {/* CTA Banner */}
-                        <div className="mt-8 w-full relative overflow-hidden bg-primary rounded-2xl p-4 md:px-6 shadow-xl shadow-primary/20">
-                            {/* Gradient Overlay */}
-                            <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/80 to-indigo-600/80 pointer-events-none" />
-                            {/* Grid Overlay */}
-                            <div 
-                                className="absolute inset-0 opacity-[0.15] pointer-events-none"
-                                style={{
-                                    backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)`,
-                                    backgroundSize: `24px 24px`,
-                                }}
-                            />
-
+                        <div className="mt-8 w-full relative overflow-hidden bg-neutral-950 border border-neutral-800 rounded-2xl p-4 md:px-6 shadow-sm">
                             <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
                                 <div className="flex items-center gap-3 w-full sm:w-auto">
-                                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0 hidden sm:flex">
+                                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0 hidden sm:flex">
                                         <MessageSquare size={18} />
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-white">
                                             Butuh Konsultasi Aki?
                                         </h3>
-                                        <p className="text-xs text-white/80 hidden sm:block">Tanya ahlinya langsung via WhatsApp, gratis!</p>
+                                        <p className="text-xs text-white/70 hidden sm:block">Tanya ahlinya langsung via WhatsApp, gratis!</p>
                                     </div>
                                 </div>
                                 
@@ -287,7 +276,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                                     href={whatsappUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center justify-center gap-2 shrink-0 px-6 h-10 rounded-full bg-green-600 text-white font-bold hover:scale-105 hover:bg-green-700 transition-all text-sm w-full sm:w-auto shadow-lg"
+                                    className="inline-flex items-center justify-center gap-2 shrink-0 px-6 h-10 rounded-full bg-white text-neutral-950 font-bold hover:scale-105 hover:bg-neutral-200 transition-all text-sm w-full sm:w-auto shadow-sm"
                                 >
                                     <FaWhatsapp size={16} />
                                     Tanya via WA
@@ -320,7 +309,7 @@ export default function ArticleContent({ article, relatedArticles }: ArticleCont
                                                             fill
                                                             className="object-cover group-hover:scale-110 transition-transform duration-500"
                                                         />
-                                                        <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-40" />
+                                                        <div className="hidden" />
                                                     </>
                                                 ) : (
                                                     <div className="w-full h-full bg-muted flex items-center justify-center">

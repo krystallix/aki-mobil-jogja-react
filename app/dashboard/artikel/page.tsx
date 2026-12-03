@@ -456,8 +456,8 @@ export default function ArtikelPage() {
                                                     >
                                                         {copiedId === article.id ? (
                                                             <>
-                                                                <Check className="h-4 w-4 mr-2 text-emerald-500" />
-                                                                <span className="text-emerald-500 font-bold">Link Tersalin!</span>
+                                                                <Check className="h-4 w-4 mr-2 text-primary" />
+                                                                <span className="text-primary font-bold">Link Tersalin!</span>
                                                             </>
                                                         ) : (
                                                             <>
@@ -497,7 +497,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "whatsapp");
                                                                     }}
                                                                 >
-                                                                    <FaWhatsapp className="h-4 w-4 text-emerald-500" />
+                                                                    <FaWhatsapp className="h-4 w-4 text-foreground" />
                                                                     WhatsApp
                                                                 </DropdownMenuItem>
                                                                 <DropdownMenuItem
@@ -507,7 +507,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "facebook");
                                                                     }}
                                                                 >
-                                                                    <FaFacebookF className="h-4 w-4 text-blue-600" />
+                                                                    <FaFacebookF className="h-4 w-4 text-foreground" />
                                                                     Facebook
                                                                 </DropdownMenuItem>
                                                                 <DropdownMenuItem
@@ -527,7 +527,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "telegram");
                                                                     }}
                                                                 >
-                                                                    <FaTelegramPlane className="h-4 w-4 text-sky-500" />
+                                                                    <FaTelegramPlane className="h-4 w-4 text-foreground" />
                                                                     Telegram
                                                                 </DropdownMenuItem>
                                                             </DropdownMenuSubContent>

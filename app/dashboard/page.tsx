@@ -338,7 +338,7 @@ export default function DashboardPage() {
                     {/* Actions Toolbar */}
                     <div className="flex flex-wrap items-center gap-2.5">
                         <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-neutral-400 mr-1 font-medium">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             Auto-refreshing every 2s
                         </span>
 
@@ -434,7 +434,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(stats.profitThisMonth)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {revGrowth !== null ? `${Math.abs(revGrowth).toFixed(1)}%` : '0%'}
                                     </span>
@@ -456,7 +456,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(stats.revenueThisMonth)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {stats.txPaid} orders
                                     </span>
@@ -490,7 +490,7 @@ export default function DashboardPage() {
                         {/* 4. Processing Fees / Stok Aki Lama */}
                         <div className="p-4 rounded-xl bg-white dark:bg-card border border-neutral-200/80 dark:border-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
                             <div className="flex items-center gap-2 text-neutral-400 text-xs font-medium mb-3">
-                                <span className="w-5 h-5 rounded-md bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600">
+                                <span className="w-5 h-5 rounded-md bg-muted flex items-center justify-center text-foreground">
                                     <Receipt className="w-3 h-3" />
                                 </span>
                                 <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">Used Battery Stock</span>
@@ -500,7 +500,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(stats.totalAkiLamaValue)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-muted text-foreground font-bold">
                                         {stats.totalAkiLamaCount} units
                                     </span>
                                     <span className="text-neutral-400 font-medium">ready to sell</span>
@@ -521,7 +521,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(avgOrderValue)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {stats.totalProducts}
                                     </span>
@@ -548,12 +548,6 @@ export default function DashboardPage() {
                         <div className="h-64 sm:h-72 w-full pt-2">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={stats.chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                                    <defs>
-                                        <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.18} />
-                                            <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
-                                        </linearGradient>
-                                    </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f1f4" />
                                     <XAxis
                                         dataKey="label"
@@ -589,10 +583,10 @@ export default function DashboardPage() {
                                     <Area
                                         type="monotone"
                                         dataKey="revenue"
-                                        stroke="#6366f1"
-                                        strokeWidth={3}
-                                        fillOpacity={1}
-                                        fill="url(#curveFill)"
+                                        stroke="#0a0a0a"
+                                        strokeWidth={2.5}
+                                        fillOpacity={0.08}
+                                        fill="#0a0a0a"
                                     />
                                 </AreaChart>
                             </ResponsiveContainer>
@@ -743,11 +737,11 @@ export default function DashboardPage() {
                                         </TableCell>
                                         <TableCell className="py-3.5 text-center">
                                             {isPaid ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
                                                     Settled
                                                 </span>
                                             ) : isDraft ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-muted text-muted-foreground">
                                                     Pending
                                                 </span>
                                             ) : (

@@ -105,11 +105,8 @@ export default function TentangKamiClient() {
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
-                            className="relative rounded-2xl lg:rounded-3xl overflow-hidden min-h-[280px] lg:min-h-[400px] flex items-center bg-linear-to-br from-indigo-950 via-indigo-900 to-indigo-800"
+                            className="relative rounded-2xl lg:rounded-3xl overflow-hidden min-h-[280px] lg:min-h-[400px] flex items-center bg-neutral-950 border border-neutral-800"
                         >
-                            {/* Decorative Background */}
-                            <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 65%)" }} />
-                            <div className="absolute inset-0 pointer-events-none opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
 
                             <div className="relative z-10 w-full px-6 py-12 lg:px-20 lg:py-20 text-center lg:text-left">
                                 <motion.div
@@ -174,7 +171,7 @@ export default function TentangKamiClient() {
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
-                                <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+                                <div className="absolute inset-0 bg-neutral-950/30" />
                                 <div className="absolute bottom-6 left-6 right-6 text-white">
                                     <p className="text-xs font-bold uppercase tracking-wider opacity-70 mb-1">Workshop</p>
                                     <p className="text-lg font-bold">Bengkel Servis Aki Kami</p>
@@ -216,8 +213,8 @@ export default function TentangKamiClient() {
                                             <Target className="w-40 h-40" />
                                         </div>
                                         <div className="relative z-10 space-y-4">
-                                            <div className="p-3 bg-indigo-500/10 rounded-xl w-fit">
-                                                <Target className="h-6 w-6 text-indigo-600" />
+                                            <div className="p-3 bg-primary/10 rounded-xl w-fit">
+                                                <Target className="h-6 w-6 text-primary" />
                                             </div>
                                             <h3 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Visi Kami</h3>
                                             <p className="text-muted-foreground leading-relaxed lg:text-lg">
@@ -236,8 +233,8 @@ export default function TentangKamiClient() {
                                             <Sparkles className="w-40 h-40" />
                                         </div>
                                         <div className="relative z-10 space-y-4">
-                                            <div className="p-3 bg-amber-500/10 rounded-xl w-fit">
-                                                <Sparkles className="h-6 w-6 text-amber-600" />
+                                            <div className="p-3 bg-muted rounded-xl w-fit">
+                                                <Sparkles className="h-6 w-6 text-foreground" />
                                             </div>
                                             <h3 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Misi Kami</h3>
                                             <p className="text-muted-foreground leading-relaxed lg:text-lg">
@@ -302,7 +299,7 @@ export default function TentangKamiClient() {
                             </p>
                         </motion.div>
 
-                        <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-white/20 before:to-transparent">
+                        <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-border">
                             {milestones.map((milestone, i) => (
                                 <motion.div
                                     key={i}
@@ -337,11 +334,8 @@ export default function TentangKamiClient() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5 }}
-                            className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-950 via-indigo-900 to-indigo-800 p-8 lg:p-16 text-center"
+                            className="relative overflow-hidden rounded-3xl bg-neutral-950 border border-neutral-800 p-8 lg:p-16 text-center"
                         >
-                            {/* Decorative background for CTA */}
-                            <div className="absolute inset-0 pointer-events-none opacity-10" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-                            <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, rgba(165,180,252,0.15) 0%, transparent 70%)" }} />
 
                             <div className="relative z-10 space-y-8">
                                 <motion.div
@@ -363,7 +357,7 @@ export default function TentangKamiClient() {
 
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                                     <Link href="/katalog" className="w-full sm:w-auto">
-                                        <span className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-indigo-950 font-bold text-sm lg:text-base hover:bg-white/90 active:scale-95 transition-all w-full shadow-xl shadow-black/10">
+                                        <span className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-neutral-950 font-bold text-sm lg:text-base hover:bg-neutral-200 active:scale-95 transition-all w-full shadow-sm">
                                             Lihat Katalog
                                             <ArrowRight className="w-4 h-4" />
                                         </span>

@@ -167,8 +167,8 @@ export default function AkiLamaPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Card className="border border-neutral-200/80 dark:border-border/60 shadow-[0_1px_3px_rgba(0,0,0,0.04)] rounded-2xl bg-white dark:bg-card overflow-hidden">
                             <CardContent className="p-5 flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
-                                    <BatteryCharging className="w-6 h-6 text-amber-600" />
+                                <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                                    <BatteryCharging className="w-6 h-6 text-foreground" />
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Total Valuation (Unsold)</p>
@@ -244,14 +244,14 @@ export default function AkiLamaPage() {
                                     {filteredList.map((item) => (
                                         <div key={item.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 md:p-5 hover:bg-neutral-50/60 dark:hover:bg-muted/10 transition-colors gap-4">
                                             <div className="flex-1 min-w-0 flex items-start gap-3">
-                                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${item.status === 'belum_dijual' ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/40' : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40'}`}>
+                                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${item.status === 'belum_dijual' ? 'bg-muted text-foreground' : 'bg-primary/10 text-primary'}`}>
                                                     {item.status === 'belum_dijual' ? <Clock className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                                                 </div>
                                                 <div>
                                                     <div className="flex items-center gap-2 mb-1">
                                                         <p className="font-semibold text-xs sm:text-sm leading-tight line-clamp-2 text-foreground">{item.keterangan}</p>
                                                         {item.status === 'terjual' && (
-                                                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase whitespace-nowrap">Sold</span>
+                                                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 uppercase whitespace-nowrap">Sold</span>
                                                         )}
                                                     </div>
                                                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

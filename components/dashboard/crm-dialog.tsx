@@ -357,7 +357,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                                 </div>
 
                                                 {isContacted ? (
-                                                    <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium shrink-0">
+                                                    <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium shrink-0">
                                                         <CheckCircle2 className="w-2.5 h-2.5" />
                                                         Contacted
                                                     </span>
@@ -413,7 +413,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                     {activeTx.crm_follow_up_at && (
                                         <div className="text-right text-xs shrink-0">
                                             <span className="text-neutral-400 text-[11px] block">Follow-up Terakhir</span>
-                                            <span className="font-semibold text-emerald-700 font-mono text-xs">
+                                            <span className="font-semibold text-primary font-mono text-xs">
                                                 {new Date(activeTx.crm_follow_up_at).toLocaleDateString("id-ID", {
                                                     day: "numeric",
                                                     month: "short",
@@ -504,7 +504,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                             className="h-7 text-xs px-2.5 rounded-lg border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 gap-1.5 shadow-2xs"
                                         >
                                             {isCopied ? (
-                                                <Check className="w-3 h-3 text-emerald-600" />
+                                                <Check className="w-3 h-3 text-primary" />
                                             ) : (
                                                 <Copy className="w-3 h-3 text-neutral-500" />
                                             )}

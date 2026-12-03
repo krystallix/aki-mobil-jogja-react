@@ -1,37 +1,48 @@
 'use client';
-import { useEffect, useState } from 'react';
+
+import { useEffect, useMemo, useState } from 'react';
 import { fetchArticles, type ArticleData } from '@/lib/supabase/queries';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, Clock, Tag, ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { Calendar, ChevronLeft, ChevronRight, Clock, Search, Tag, X } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from '@/components/ui/accordion';
 
 interface ArticleListProps {
     initialArticles?: ArticleData[];
 }
 
+const ARTICLES_PER_PAGE = 6;
+
 const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('id-ID', {
         year: 'numeric',
-        month: 'long',
-        day: 'numeric'
+        month: 'short',
+        day: 'numeric',
     });
 };
 
 const getReadingTime = (content: string) => {
     const wordsPerMinute = 200;
-    const wordCount = content.split(/\s+/).length;
-    return `${Math.ceil(wordCount / wordsPerMinute)} mnt baca`;
+    const wordCount = (content || '').split(/\s+/).length;
+    return `${Math.max(1, Math.ceil(wordCount / wordsPerMinute))} mnt baca`;
 };
 
 export default function ArticleList({ initialArticles = [] }: ArticleListProps) {
-    const [articles, setArticles] = useState<ArticleData[]>(initialArticles);
+    const [allArticles, setAllArticles] = useState<ArticleData[]>(initialArticles);
     const [isLoading, setIsLoading] = useState(initialArticles.length === 0);
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
-        if (initialArticles.length > 0 && selectedTag === null) {
-            setArticles(initialArticles);
+        if (initialArticles.length > 0) {
+            setAllArticles(initialArticles);
             setIsLoading(false);
             return;
         }
@@ -40,225 +51,377 @@ export default function ArticleList({ initialArticles = [] }: ArticleListProps) 
         async function loadArticles() {
             setIsLoading(true);
             try {
-                const data = await fetchArticles({
-                    status: 'published',
-                    tag: selectedTag || undefined,
-                });
+                const data = await fetchArticles({ status: 'published' });
                 if (isMounted) {
-                    setArticles(data);
+                    setAllArticles(data);
                     setIsLoading(false);
                 }
             } catch (error) {
                 console.error('Failed to load articles:', error);
                 if (isMounted) {
-                    setArticles([]);
+                    setAllArticles([]);
                     setIsLoading(false);
                 }
             }
         }
         loadArticles();
-        return () => { isMounted = false; };
-    }, [selectedTag, initialArticles]);
+        return () => {
+            isMounted = false;
+        };
+    }, [initialArticles]);
 
-    const allTags = Array.from(new Set(articles.flatMap(article => article.tags || [])));
+    // Group articles by category/tag for the collapsible right sidebar
+    const categoryGroups = useMemo(() => {
+        const map = new Map<string, ArticleData[]>();
+        allArticles.forEach((article) => {
+            const tags = article.tags && article.tags.length > 0 ? article.tags : ['Umum'];
+            tags.forEach((tag) => {
+                const existing = map.get(tag) || [];
+                existing.push(article);
+                map.set(tag, existing);
+            });
+        });
+        return Array.from(map.entries())
+            .map(([name, items]) => ({ name, items }))
+            .sort((a, b) => b.items.length - a.items.length);
+    }, [allArticles]);
 
-    const containerVariants: Variants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.1 }
-        }
+    // Filter articles for the left grid
+    const filteredArticles = useMemo(() => {
+        return allArticles.filter((article) => {
+            if (selectedTag) {
+                const tags = article.tags && article.tags.length > 0 ? article.tags : ['Umum'];
+                if (!tags.includes(selectedTag)) return false;
+            }
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                const matchTitle = article.title.toLowerCase().includes(q);
+                const matchExcerpt = (article.excerpt || '').toLowerCase().includes(q);
+                const matchTag = (article.tags || []).some((t) => t.toLowerCase().includes(q));
+                if (!matchTitle && !matchExcerpt && !matchTag) return false;
+            }
+            return true;
+        });
+    }, [allArticles, selectedTag, searchQuery]);
+
+    // Reset page when filter or search changes
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [selectedTag, searchQuery]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredArticles.length / ARTICLES_PER_PAGE));
+    const startIndex = (currentPage - 1) * ARTICLES_PER_PAGE;
+    const paginatedArticles = filteredArticles.slice(startIndex, startIndex + ARTICLES_PER_PAGE);
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { 
-            opacity: 1, 
-            y: 0, 
-            transition: { 
-                duration: 0.5, 
-                ease: [0.22, 1, 0.36, 1] 
-            } 
+    const getPageNumbers = () => {
+        const pages: (number | string)[] = [];
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) pages.push(i);
+        } else if (currentPage <= 3) {
+            pages.push(1, 2, 3, 4, '...', totalPages);
+        } else if (currentPage >= totalPages - 2) {
+            pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+        } else {
+            pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
         }
+        return pages;
     };
 
     if (isLoading) {
         return (
-            <div className="container mx-auto px-6 max-w-7xl">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={i} className="animate-pulse space-y-4">
-                            <div className="bg-muted rounded-3xl aspect-[16/10]"></div>
-                            <div className="h-4 bg-muted rounded-full w-3/4"></div>
-                            <div className="h-4 bg-muted rounded-full w-1/2"></div>
-                        </div>
-                    ))}
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {[1, 2, 3, 4].map((i) => (
+                            <div key={i} className="animate-pulse space-y-3 rounded-2xl border border-border/60 p-4">
+                                <div className="bg-muted rounded-xl aspect-[16/10]" />
+                                <div className="h-4 bg-muted rounded w-3/4" />
+                                <div className="h-3 bg-muted rounded w-1/2" />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="lg:col-span-4 animate-pulse rounded-2xl border border-border/60 p-5 space-y-4">
+                        <div className="h-4 bg-muted rounded w-1/2" />
+                        <div className="h-12 bg-muted rounded-lg" />
+                        <div className="h-12 bg-muted rounded-lg" />
+                        <div className="h-12 bg-muted rounded-lg" />
+                    </div>
                 </div>
             </div>
         );
     }
 
-    const featuredArticles = articles.slice(0, 3);
-    const regularArticles = articles.slice(3);
-
     return (
-        <div className="container mx-auto px-6 max-w-7xl">
-            {/* Filter Tags */}
-            <div className="mb-12 overflow-x-auto pb-2 -mx-6 px-6">
-                <div className="flex gap-2 min-w-max">
-                    <button
-                        onClick={() => setSelectedTag(null)}
-                        className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${selectedTag === null
-                            ? 'bg-primary text-primary-foreground border-primary shadow-none'
-                            : 'bg-card text-muted-foreground border-border/50 hover:border-primary/40'
-                            }`}
-                    >
-                        Semua
-                    </button>
-                    {allTags.map((tag) => (
-                        <button
-                            key={tag}
-                            onClick={() => setSelectedTag(tag)}
-                            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${selectedTag === tag
-                                ? 'bg-primary text-primary-foreground border-primary shadow-none'
-                                : 'bg-card text-muted-foreground border-border/50 hover:border-primary/40'
-                                }`}
-                        >
-                            {tag}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={selectedTag || 'all'}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="space-y-16 lg:space-y-24"
-                >
-                    {/* Bento Featured Grid - Only show if no tag selected or on the first page of "All" */}
-                    {!selectedTag && featuredArticles.length >= 3 && (
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-                            {/* Main Featured (Large) */}
-                            <motion.div variants={itemVariants} className="md:col-span-8 group">
-                                <Link href={`/artikel/${featuredArticles[0].slug}`} className="block h-full">
-                                    <div className="relative h-full min-h-[400px] lg:min-h-[500px] rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-card border border-border/50 hover:border-primary/40 transition-all duration-500">
-                                        {featuredArticles[0].featured_image && (
-                                            <Image
-                                                src={featuredArticles[0].featured_image}
-                                                alt={featuredArticles[0].title}
-                                                fill
-                                                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                            />
-                                        )}
-                                        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent z-10" />
-                                        <div className="absolute inset-0 bg-linear-to-t from-background/40 via-transparent to-transparent z-20" />
-                                        <div className="absolute bottom-0 left-0 p-8 lg:p-12 text-white w-full z-30">
-                                            <div className="flex items-center gap-4 mb-4 text-xs font-bold uppercase tracking-widest opacity-80">
-                                                <span className="bg-primary px-3 py-1 rounded-full">{featuredArticles[0].tags?.[0] || 'Artikel'}</span>
-                                                <span>{getReadingTime(featuredArticles[0].content)}</span>
-                                            </div>
-                                            <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tighter mb-6 group-hover:text-primary transition-colors duration-300">
-                                                {featuredArticles[0].title}
-                                            </h2>
-                                            <div className="flex items-center gap-2 font-bold group/link">
-                                                <span>Baca Artikel</span>
-                                                <ArrowUpRight className="w-5 h-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </Link>
-                            </motion.div>
-
-                            {/* Secondary Featured (Stacked) */}
-                            <div className="md:col-span-4 flex flex-col gap-6 lg:gap-8">
-                                {featuredArticles.slice(1, 3).map((article) => (
-                                    <motion.div key={article.id} variants={itemVariants} className="flex-1 group">
-                                        <Link href={`/artikel/${article.slug}`} className="block h-full">
-                                            <div className="relative h-full min-h-[250px] rounded-[2rem] overflow-hidden bg-card border border-border/50 hover:border-primary/40 transition-all duration-500">
-                                                {article.featured_image && (
-                                                    <Image
-                                                        src={article.featured_image}
-                                                        alt={article.title}
-                                                        fill
-                                                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                                    />
-                                                )}
-                                                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent z-10" />
-                                                <div className="absolute inset-0 bg-linear-to-t from-background/40 via-transparent to-transparent z-20" />
-                                                <div className="absolute bottom-0 left-0 p-6 text-white w-full z-30">
-                                                    <div className="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-2">
-                                                        {article.tags?.[0] || 'Artikel'}
-                                                    </div>
-                                                    <h3 className="text-xl font-extrabold tracking-tight group-hover:text-primary transition-colors line-clamp-2">
-                                                        {article.title}
-                                                    </h3>
-                                                </div>
-                                            </div>
-                                        </Link>
-                                    </motion.div>
-                                ))}
-                            </div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                {/* LEFT GRID — Article Cards + Pagination */}
+                <div className="lg:col-span-8 min-w-0">
+                    {/* Search + Active Category Bar */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div className="relative flex-1 sm:max-w-md">
+                            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                            <Input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Cari artikel atau topik..."
+                                className="pl-10 h-10 rounded-lg border-border/80 bg-background shadow-none focus:border-foreground focus:ring-0 text-sm"
+                            />
                         </div>
-                    )}
 
-                    {/* Regular Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
-                        {(selectedTag ? articles : regularArticles).map((article) => (
-                            <motion.div key={article.id} variants={itemVariants} className="group">
-                                <Link href={`/artikel/${article.slug}`} className="block space-y-6">
-                                    <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-muted border border-border/50 group-hover:border-primary/40 transition-all duration-500">
-                                        {article.featured_image ? (
-                                            <Image
-                                                src={article.featured_image}
-                                                alt={article.title}
-                                                fill
-                                                className="object-cover group-hover:scale-110 transition-transform duration-700"
-                                            />
-                                        ) : (
-                                            <div className="w-full h-full flex items-center justify-center bg-muted">
-                                                <Tag className="w-12 h-12 text-muted-foreground/20" />
-                                            </div>
-                                        )}
-                                        <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-90" />
-                                        <div className="absolute top-4 left-4">
-                                            <span className="bg-background/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border border-border/50">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                            {selectedTag && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedTag(null)}
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-foreground text-background font-medium text-xs hover:bg-foreground/90 transition-colors"
+                                >
+                                    {selectedTag}
+                                    <X className="size-3" />
+                                </button>
+                            )}
+                            <span className="tabular-nums">
+                                {filteredArticles.length} artikel
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* 2-Column Article Grid */}
+                    {paginatedArticles.length > 0 ? (
+                        <>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                {paginatedArticles.map((article) => (
+                                    <Link
+                                        key={article.id}
+                                        href={`/artikel/${article.slug}`}
+                                        className="group bg-background rounded-2xl border border-border/80 hover:border-foreground/30 transition-colors duration-200 overflow-hidden flex flex-col h-full"
+                                    >
+                                        <div className="relative aspect-[16/10] bg-muted overflow-hidden">
+                                            {article.featured_image ? (
+                                                <Image
+                                                    src={article.featured_image}
+                                                    alt={article.title}
+                                                    fill
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center bg-muted">
+                                                    <Tag className="w-8 h-8 text-muted-foreground/30" />
+                                                </div>
+                                            )}
+                                            <span className="absolute top-3 right-3 rounded-full bg-background/90 backdrop-blur-sm border border-border/60 px-2.5 py-0.5 text-[10px] font-medium text-foreground">
                                                 {article.tags?.[0] || 'Artikel'}
                                             </span>
                                         </div>
-                                    </div>
-                                    <div className="space-y-3 px-2">
-                                        <div className="flex items-center gap-4 text-xs text-muted-foreground font-medium">
-                                            <div className="flex items-center gap-1.5">
-                                                <Calendar className="w-3.5 h-3.5" />
-                                                <span>{formatDate(article.published_at || article.created_at)}</span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5">
-                                                <Clock className="w-3.5 h-3.5" />
-                                                <span>{getReadingTime(article.content)}</span>
-                                            </div>
-                                        </div>
-                                        <h3 className="text-2xl font-extrabold tracking-tight group-hover:text-primary transition-colors line-clamp-2 leading-tight">
-                                            {article.title}
-                                        </h3>
-                                        <p className="text-muted-foreground line-clamp-3 text-sm font-light leading-relaxed">
-                                            {article.excerpt || 'Temukan informasi selengkapnya mengenai topik ini di artikel kami...'}
-                                        </p>
-                                    </div>
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </div>
 
-                    {articles.length === 0 && (
-                        <div className="text-center py-24">
-                            <p className="text-muted-foreground text-lg font-light">Belum ada artikel yang tersedia untuk kategori ini.</p>
+                                        <div className="p-4 lg:p-5 flex flex-col flex-1">
+                                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground mb-2">
+                                                <span className="inline-flex items-center gap-1">
+                                                    <Calendar className="size-3 shrink-0" />
+                                                    {formatDate(article.published_at || article.created_at)}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1">
+                                                    <Clock className="size-3 shrink-0" />
+                                                    {getReadingTime(article.content)}
+                                                </span>
+                                            </div>
+
+                                            <h2 className="text-base font-bold text-foreground leading-snug line-clamp-2 group-hover:text-foreground/75 transition-colors">
+                                                {article.title}
+                                            </h2>
+
+                                            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mt-2">
+                                                {article.excerpt || 'Baca selengkapnya untuk panduan dan tips perawatan aki kendaraan Anda.'}
+                                            </p>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+
+                            {/* Pagination */}
+                            {totalPages > 1 && (
+                                <div className="mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                    <p className="text-xs text-muted-foreground tabular-nums">
+                                        Halaman {currentPage} dari {totalPages}
+                                    </p>
+
+                                    <div className="flex items-center gap-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                                            disabled={currentPage === 1}
+                                            aria-label="Halaman sebelumnya"
+                                            className="h-8 w-8 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-foreground transition-colors"
+                                        >
+                                            <ChevronLeft className="size-4" />
+                                        </button>
+
+                                        {getPageNumbers().map((page, idx) =>
+                                            page === '...' ? (
+                                                <span
+                                                    key={`ellipsis-${idx}`}
+                                                    className="px-2 text-xs text-muted-foreground"
+                                                >
+                                                    ...
+                                                </span>
+                                            ) : (
+                                                <button
+                                                    key={page}
+                                                    type="button"
+                                                    onClick={() => handlePageChange(page as number)}
+                                                    className={`h-8 min-w-8 px-2.5 rounded-lg text-xs font-semibold tabular-nums transition-colors ${currentPage === page
+                                                        ? 'bg-foreground text-background'
+                                                        : 'border border-border bg-background text-foreground hover:bg-muted'
+                                                        }`}
+                                                >
+                                                    {page}
+                                                </button>
+                                            )
+                                        )}
+
+                                        <button
+                                            type="button"
+                                            onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                                            disabled={currentPage === totalPages}
+                                            aria-label="Halaman berikutnya"
+                                            className="h-8 w-8 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center text-foreground transition-colors"
+                                        >
+                                            <ChevronRight className="size-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                        <div className="rounded-2xl border border-border/70 bg-background py-16 px-6 text-center">
+                            <p className="text-sm text-muted-foreground">
+                                Belum ada artikel yang cocok dengan pencarian atau kategori ini.
+                            </p>
+                            {(selectedTag || searchQuery) && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSelectedTag(null);
+                                        setSearchQuery('');
+                                    }}
+                                    className="mt-4 h-9 px-4 rounded-lg border border-border text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                                >
+                                    Reset Filter
+                                </button>
+                            )}
                         </div>
                     )}
-                </motion.div>
-            </AnimatePresence>
+                </div>
+
+                {/* RIGHT GRID — Collapsible Category Dropdowns with Article Thumbnails */}
+                <aside className="lg:col-span-4 lg:sticky lg:top-24">
+                    <div className="rounded-2xl border border-border/80 bg-background p-5">
+                        <div className="flex items-center justify-between pb-3.5 border-b border-border/60">
+                            <h2 className="text-sm font-semibold text-foreground">
+                                Kategori Artikel
+                            </h2>
+                            {selectedTag && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSelectedTag(null)}
+                                    className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                                >
+                                    Semua
+                                </button>
+                            )}
+                        </div>
+
+                        {categoryGroups.length > 0 ? (
+                            <Accordion
+                                type="multiple"
+                                defaultValue={categoryGroups.slice(0, 2).map((c) => c.name)}
+                                className="divide-y divide-border/60"
+                            >
+                                {categoryGroups.map((group) => {
+                                    const isSelected = selectedTag === group.name;
+                                    return (
+                                        <AccordionItem
+                                            key={group.name}
+                                            value={group.name}
+                                            className="border-b-0"
+                                        >
+                                            <AccordionTrigger className="py-3.5 hover:no-underline text-xs font-semibold text-foreground">
+                                                <span className="flex items-center gap-2 min-w-0">
+                                                    <span className="truncate">{group.name}</span>
+                                                    <span className="text-[11px] font-normal text-muted-foreground tabular-nums">
+                                                        ({group.items.length})
+                                                    </span>
+                                                </span>
+                                            </AccordionTrigger>
+
+                                            <AccordionContent className="pb-4 pt-0">
+                                                <div className="divide-y divide-border/50">
+                                                    {group.items.slice(0, 5).map((item) => (
+                                                        <Link
+                                                            key={item.id}
+                                                            href={`/artikel/${item.slug}`}
+                                                            className="group/item flex items-center gap-3 py-2.5 first:pt-1 last:pb-1"
+                                                        >
+                                                            <div className="relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-muted border border-border/60">
+                                                                {item.featured_image ? (
+                                                                    <Image
+                                                                        src={item.featured_image}
+                                                                        alt={item.title}
+                                                                        fill
+                                                                        className="object-cover group-hover/item:scale-105 transition-transform duration-300"
+                                                                        sizes="48px"
+                                                                    />
+                                                                ) : (
+                                                                    <div className="w-full h-full flex items-center justify-center bg-muted">
+                                                                        <Tag className="size-4 text-muted-foreground/40" />
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                            <div className="min-w-0 flex-1">
+                                                                <p className="text-xs font-medium text-foreground group-hover/item:text-muted-foreground line-clamp-2 leading-snug transition-colors">
+                                                                    {item.title}
+                                                                </p>
+                                                                <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                                                                    {formatDate(item.published_at || item.created_at)}
+                                                                </span>
+                                                            </div>
+                                                        </Link>
+                                                    ))}
+                                                </div>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setSelectedTag(isSelected ? null : group.name)
+                                                    }
+                                                    className={`mt-2.5 w-full h-8 rounded-lg text-[11px] font-semibold transition-colors border ${isSelected
+                                                        ? 'bg-foreground text-background border-foreground'
+                                                        : 'border-border/80 bg-background text-foreground hover:bg-muted'
+                                                        }`}
+                                                >
+                                                    {isSelected
+                                                        ? 'Tampilkan Semua Artikel'
+                                                        : `Filter "${group.name}"`}
+                                                </button>
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    );
+                                })}
+                            </Accordion>
+                        ) : (
+                            <p className="text-xs text-muted-foreground py-4">
+                                Belum ada kategori tersedia.
+                            </p>
+                        )}
+                    </div>
+                </aside>
+            </div>
         </div>
     );
 }

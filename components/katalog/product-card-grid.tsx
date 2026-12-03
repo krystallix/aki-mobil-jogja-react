@@ -41,8 +41,8 @@ const getKondisiStyle = (kondisi: string) => {
 
 const getKategoriStyle = (kategori: string) => {
     const k = kategori.toLowerCase()
-    if (k.includes("basah")) return "bg-transparent text-blue-500 border-blue-500/50"
-    if (k.includes("hybrid")) return "bg-transparent text-emerald-500 border-emerald-500/50"
+    if (k.includes("basah")) return "bg-transparent text-foreground border-border"
+    if (k.includes("hybrid")) return "bg-transparent text-primary border-primary/40"
     return "bg-transparent text-foreground border-foreground/50"
 }
 
@@ -171,7 +171,7 @@ export function ProductCardGrid({ data }: ProductCardGridProps) {
                 {/* Add CTA */}
                 <Button
                     onClick={() => setAddDialogOpen(true)}
-                    className="h-9 pl-3 pr-2 rounded-lg gap-1.5 bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 active:scale-[0.97] transition-all duration-200 shrink-0"
+                    className="h-9 pl-3 pr-2 rounded-lg gap-1.5 bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 active:scale-[0.97] transition-all duration-200 shrink-0"
                 >
                     <span className="hidden sm:inline">Add Product</span>
                     <span className="w-5 h-5 rounded-md bg-white/20 flex items-center justify-center shrink-0">
@@ -358,7 +358,7 @@ export function ProductCardGrid({ data }: ProductCardGridProps) {
                                         {/* Inner core */}
                                         <div className="bg-background rounded-[calc(1.25rem-4px)] overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] flex flex-col h-full">
                                             {/* Image */}
-                                            <div className="relative h-32 bg-linear-to-br from-primary/5 via-background to-muted/10 overflow-hidden group-hover:from-primary/10 transition-colors duration-500">
+                                            <div className="relative h-32 bg-muted/40 overflow-hidden group-hover:bg-muted/70 transition-colors duration-500">
                                                 {battery.gambar ? (
                                                     <Image
                                                         src={battery.gambar}

@@ -68,31 +68,28 @@ export default async function ArtikelPage() {
         <HomeLayout>
             <JsonLd data={jsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
-            <div className="pt-24 pb-12 lg:pt-32 lg:pb-20 relative overflow-hidden">
-                {/* Background Glow */}
-                <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-
-                <div className="container mx-auto px-6 max-w-7xl relative z-10">
+            <div className="pt-24 pb-8 lg:pt-28 lg:pb-10">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                        className="max-w-3xl"
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-2xl"
                     >
-
-                        <h1 className="text-5xl lg:text-8xl font-extrabold tracking-tighter mb-6 lg:mb-8 text-transparent bg-clip-text bg-linear-to-br from-foreground via-foreground to-foreground/50 leading-[1.05]">
-                            Artikel & <br />
-                            <span className="text-primary">Tips Terbaru</span>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2.5">
+                            Artikel &amp; Panduan
+                        </p>
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-foreground text-balance leading-[1.08]">
+                            Artikel &amp; Tips Terbaru
                         </h1>
-                        <p className="text-lg lg:text-xl text-muted-foreground font-light max-w-2xl leading-relaxed">
+                        <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
                             Temukan panduan ahli, tips perawatan aki, dan wawasan otomotif terkini untuk menjaga kendaraan Anda tetap prima.
                         </p>
                     </motion.div>
                 </div>
             </div>
 
-            <div className="pb-20">
+            <div className="pb-16 lg:pb-20">
                 <ArticleList initialArticles={articles as any[]} />
             </div>
         </HomeLayout>

@@ -136,11 +136,11 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
     };
 
     return (
-        <div className="min-h-screen bg-[#f5f6fa] flex flex-col">
+        <div className="min-h-screen bg-neutral-50 flex flex-col">
             {/* Warranty Banner */}
             {mainWarrantyItem && mainWarrantyItem.warranty && (
-                <div className={`px-6 sm:px-8 py-4 sm:py-5 flex items-center gap-4 text-base sm:text-lg border-b ${mainWarrantyItem.warranty.isActive ? 'bg-emerald-50 border-emerald-100 text-emerald-900' : 'bg-red-50 border-red-100 text-red-900'}`}>
-                    {mainWarrantyItem.warranty.isActive ? <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-emerald-600" /> : <ShieldAlert className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-red-600" />}
+                <div className={`px-6 sm:px-8 py-4 sm:py-5 flex items-center gap-4 text-base sm:text-lg border-b ${mainWarrantyItem.warranty.isActive ? 'bg-primary/5 border-primary/20 text-foreground' : 'bg-destructive/10 border-destructive/20 text-destructive'}`}>
+                    {mainWarrantyItem.warranty.isActive ? <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-primary" /> : <ShieldAlert className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-destructive" />}
                     <div>
                         <p className="text-sm sm:text-base font-bold">
                             {mainWarrantyItem.warranty.isActive ? 'Garansi Aktif' : 'Garansi Berakhir'}
@@ -176,7 +176,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                         <Button
                             onClick={handleDownload}
                             disabled={isDownloading}
-                            className="rounded-full text-sm sm:text-base font-bold h-10 sm:h-11 px-4 sm:px-5 gap-2 bg-[#0f3460] hover:bg-[#0a2540]"
+                            className="rounded-full text-sm sm:text-base font-bold h-10 sm:h-11 px-4 sm:px-5 gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
                         >
                             {isDownloading ? <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" /> : <Download className="w-4 h-4 sm:w-5 sm:h-5" />}
                             <span>Download</span>
@@ -196,7 +196,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                         <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.02] select-none z-0 overflow-hidden">
                             <div className="flex flex-wrap gap-x-8 gap-y-12 w-[200%] h-[200%] -rotate-45 justify-center items-center">
                                 {Array.from({ length: 400 }).map((_, i) => (
-                                    <span key={i} className="text-lg font-black uppercase whitespace-nowrap text-[#0f3460]">Siswanto Aki</span>
+                                    <span key={i} className="text-lg font-black uppercase whitespace-nowrap text-neutral-900">Siswanto Aki</span>
                                 ))}
                             </div>
                         </div>
@@ -204,11 +204,11 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                         <div className="relative z-10">
                             {/* Warranty Banner inside Canvas */}
                             {mainWarrantyItem && mainWarrantyItem.warranty && (
-                                <div className={`mb-8 p-4 rounded-lg flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}`}>
+                                <div className={`mb-8 p-4 rounded-lg flex items-center gap-3.5 border ${mainWarrantyItem.warranty.isActive ? 'bg-primary/5 border-primary/20 text-foreground' : 'bg-destructive/10 border-destructive/20 text-destructive'}`}>
                                     {mainWarrantyItem.warranty.isActive ? (
-                                        <ShieldCheck className="w-6 h-6 shrink-0 text-emerald-600" />
+                                        <ShieldCheck className="w-6 h-6 shrink-0 text-primary" />
                                     ) : (
-                                        <ShieldAlert className="w-6 h-6 shrink-0 text-red-600" />
+                                        <ShieldAlert className="w-6 h-6 shrink-0 text-destructive" />
                                     )}
                                     <div>
                                         <p className="text-sm font-bold">
@@ -227,15 +227,15 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                             <div className="flex flex-col sm:flex-row justify-between items-start gap-6 sm:gap-0 mb-8 sm:mb-12">
                                 <div>
                                     <div className="flex items-center gap-3 mb-4">
-                                        <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#0f3460] rounded-lg flex items-center justify-center shrink-0">
+                                        <div className="w-7 h-7 sm:w-8 sm:h-8 bg-neutral-950 rounded-lg flex items-center justify-center shrink-0">
                                             <img src="/logo-light.svg" alt="Siswanto Aki" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
                                         </div>
-                                        <h2 className="text-xl sm:text-2xl font-black text-[#0f3460]">Siswanto Aki</h2>
+                                        <h2 className="text-xl sm:text-2xl font-black text-neutral-950">Siswanto Aki</h2>
                                     </div>
                                     <p className="text-xs text-gray-500 font-medium leading-relaxed">Kanggotan 21, Pleret, Bantul<br />Yogyakarta, 55791<br />0813-5400-7400 / 0882-2796-8449</p>
                                 </div>
                                 <div className="w-full sm:w-64 shrink-0">
-                                    <div className="bg-[#0f3460] text-white rounded-t-sm p-2.5 sm:p-3">
+                                    <div className="bg-neutral-950 text-white rounded-t-sm p-2.5 sm:p-3">
                                         <h3 className="text-base sm:text-lg font-bold">Invoice #{transaction.id?.split('-').pop()}</h3>
                                     </div>
                                     <div className="bg-gray-50 p-2.5 sm:p-3 grid grid-cols-2 gap-y-2 text-xs text-gray-600 font-medium">
@@ -246,7 +246,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                         <span>Status</span>
                                         <span className="text-right text-gray-900 uppercase">{transaction.status}</span>
                                     </div>
-                                    <div className="bg-[#0f3460] text-white p-2.5 sm:p-3 rounded-b-sm flex justify-between items-center font-bold">
+                                    <div className="bg-neutral-950 text-white p-2.5 sm:p-3 rounded-b-sm flex justify-between items-center font-bold">
                                         <span>Total</span>
                                         <span className="text-base sm:text-lg">{formatRupiah(currentTotal)}</span>
                                     </div>
@@ -255,7 +255,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
 
                             {/* Recipient */}
                             <div className="mb-8 sm:mb-10">
-                                <p className="text-[10px] font-bold text-[#0f3460] uppercase tracking-widest mb-1.5">Pelanggan:</p>
+                                <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">Pelanggan:</p>
                                 <h4 className="text-lg sm:text-xl font-bold text-gray-900 mb-1">{transaction.customer_nama || 'Nama Pelanggan'}</h4>
                                 <p className="text-sm text-gray-500">{maskPhone(transaction.customer_no_hp)}</p>
                                 <p className="text-sm text-gray-500 max-w-[250px]">{transaction.customer_alamat || '-'}</p>
@@ -265,7 +265,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                             <div className="mb-8 sm:mb-10 overflow-hidden">
                                 {/* Mobile Card List View (No horizontal scroll) */}
                                 <div className="sm:hidden space-y-2.5">
-                                    <div className="bg-[#0f3460] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm">
+                                    <div className="bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-sm">
                                         Produk / Layanan
                                     </div>
                                     {formItems.map((item: any, idx: number) => (
@@ -275,7 +275,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                                     <p className="text-xs font-bold text-gray-900">{item.nama_produk}</p>
                                                     <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
                                                 </div>
-                                                <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
+                                                <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                     {item.kondisi || 'baru'}
                                                 </span>
                                             </div>
@@ -302,7 +302,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                 {/* Desktop / Tablet Table View */}
                                 <div className="hidden sm:block">
                                     <table className="w-full text-left border-collapse">
-                                        <thead className="bg-[#0f3460] text-white text-[10px] font-bold uppercase tracking-wider">
+                                        <thead className="bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider">
                                             <tr>
                                                 <th className="py-2.5 px-4 rounded-tl-sm">Produk / Layanan</th>
                                                 <th className="py-2.5 px-4 text-center">Qty.</th>
@@ -316,7 +316,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                                     <td className="py-4 px-4">
                                                         <div className="flex items-center gap-2">
                                                             <p className="text-sm font-bold text-gray-900">{item.nama_produk}</p>
-                                                            <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase border ${item.kondisi === 'bekas' ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`}>
+                                                            <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                                 {item.kondisi || 'baru'}
                                                             </span>
                                                         </div>
@@ -365,7 +365,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                             <span className="font-bold">-{formatRupiah(transaction.diskon)}</span>
                                         </div>
                                     ) : null}
-                                    <div className="flex justify-between py-3 mt-1 border-t border-gray-200 text-lg font-bold text-[#0f3460]">
+                                    <div className="flex justify-between py-3 mt-1 border-t border-border text-lg font-bold text-primary tabular-nums">
                                         <span>Total</span>
                                         <span>{formatRupiah(currentTotal)}</span>
                                     </div>

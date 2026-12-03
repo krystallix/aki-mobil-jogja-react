@@ -150,7 +150,10 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                     <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-16 lg:mb-24">
                         {/* Left Column - Image Gallery */}
                         <div className="space-y-6">
-                            <div className="relative aspect-square rounded-3xl bg-linear-to-br from-primary/5 via-transparent to-transparent border border-border/50 overflow-hidden flex items-center justify-center p-8 lg:p-12 group">
+                            <div
+                                className="relative aspect-square rounded-3xl bg-cover bg-center border border-border/50 overflow-hidden flex items-center justify-center p-8 lg:p-12 group"
+                                style={{ backgroundImage: "url('/product-studio-bg.svg')" }}
+                            >
                                 {/* Decorative elements */}
                                 <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
                                 
@@ -169,7 +172,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                                         aria-label={isFavorite ? "Hapus dari favorit" : "Tambah ke favorit"}
                                     >
                                         <Heart
-                                            className={`h-5 w-5 transition-colors ${isFavorite ? 'fill-red-500 text-red-500' : ''}`}
+                                            className={`h-5 w-5 transition-colors ${isFavorite ? 'fill-primary text-primary' : ''}`}
                                         />
                                     </Button>
                                     <Button
@@ -183,7 +186,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                                     </Button>
                                 </div>
                                 {product.kondisi === "Baru" && (
-                                    <Badge className="absolute top-6 left-6 bg-green-500 text-white border-0 shadow-sm px-3 py-1 text-xs font-bold z-20">
+                                    <Badge className="absolute top-6 left-6 bg-neutral-950 text-white border-0 shadow-sm px-3 py-1 text-xs font-bold z-20">
                                         Baru
                                     </Badge>
                                 )}
@@ -204,7 +207,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
 
                             {/* Price Box */}
                             <div className="bg-card border border-border/50 rounded-3xl p-6 shadow-sm relative overflow-hidden group">
-                                <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                                <div className="hidden" />
                                 
                                 {product.harga_tukar && product.harga_tukar < product.harga_jual ? (
                                     <div className="space-y-1 relative z-10">
@@ -275,7 +278,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                                 <div className="flex gap-4">
                                     <Button
                                         size="lg"
-                                        className="flex-1 h-14 rounded-full text-base font-bold bg-green-600 hover:bg-green-700 shadow-none hover:scale-[1.02] transition-all"
+                                        className="flex-1 h-14 rounded-full text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-none hover:scale-[1.02] transition-all"
                                         onClick={handleWhatsApp}
                                     >
                                         <FaWhatsapp className="mr-2 h-6 w-6" />
@@ -356,7 +359,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                     </div>
                     <Button
                         size="sm"
-                        className="flex-1 h-11 rounded-full text-xs font-bold bg-green-600 hover:bg-green-700 text-white shadow-none"
+                        className="flex-1 h-11 rounded-full text-xs font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-none"
                         onClick={handleWhatsApp}
                     >
                         <FaWhatsapp className="mr-1.5 h-4 w-4 shrink-0" />
