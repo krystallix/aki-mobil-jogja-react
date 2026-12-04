@@ -37,28 +37,27 @@ export default function SiteHeader() {
 
     return (
         <>
-            <header className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${isOpen ? 'bg-background border-b border-transparent' : 'bg-background/80 backdrop-blur-xl border-b border-border/40 shadow-2xs'}`}>
-                <nav className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl h-16 flex items-center justify-between">
+            <header className={`fixed top-0 inset-x-0 z-50 w-full transition-colors duration-200 ${isOpen ? 'bg-background border-b border-transparent' : 'bg-background/90 backdrop-blur-md border-b border-border'}`}>
+                <nav className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl h-16 flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className={`flex items-center gap-2 group transition-opacity duration-300 ${isOpen ? 'opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto' : 'opacity-100'}`} onClick={() => setIsOpen(false)}>
-                        <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center group-hover:scale-105 transition-transform shadow-none">
-                            <Image src="/logo-light.svg" alt="Logo" width={16} height={16} className="block" />
+                    <Link href="/" className={`flex items-center gap-2.5 group transition-opacity duration-200 ${isOpen ? 'opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto' : 'opacity-100'}`} onClick={() => setIsOpen(false)}>
+                        <div className="w-7 h-7 rounded-md bg-neutral-950 text-white flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                            <Image src="/logo-light.svg" alt="Logo" width={15} height={15} className="block" />
                         </div>
-                        <span className="font-bold tracking-tight text-foreground text-lg">
+                        <span className="font-bold tracking-tight text-foreground text-[15px]">
                             Siswanto Aki
                         </span>
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-6">
+                    <div className="hidden md:flex items-center gap-7">
                         {navItems.map((item) => {
                             const isActive = pathname === item.href
                             return (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className={`text-sm font-medium transition-colors hover:text-primary ${isActive ? 'text-primary' : 'text-muted-foreground'
-                                        }`}
+                                    className={`text-[13px] transition-colors ${isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground font-medium'}`}
                                 >
                                     {item.label}
                                 </Link>
@@ -72,9 +71,9 @@ export default function SiteHeader() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-green-600 hover:bg-green-700 rounded-full transition-all hover:scale-105 shadow-none"
+                            className="inline-flex items-center gap-2 h-9 px-4 text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors active:scale-[0.98]"
                         >
-                            <FaWhatsapp className="w-4 h-4" />
+                            <FaWhatsapp className="w-3.5 h-3.5" />
                             Konsultasi Gratis
                         </a>
                     </div>
@@ -164,7 +163,7 @@ export default function SiteHeader() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setIsOpen(false)}
-                                className="flex items-center justify-center gap-3 w-full py-5 text-center text-lg font-bold text-white bg-green-600 hover:bg-green-700 rounded-full shadow-none hover:scale-[1.02] transition-all"
+                                className="flex items-center justify-center gap-3 w-full py-5 text-center text-lg font-bold text-primary-foreground bg-primary hover:bg-primary/90 rounded-full shadow-none hover:scale-[1.02] transition-all"
                             >
                                 <FaWhatsapp className="w-6 h-6" />
                                 Konsultasi Gratis

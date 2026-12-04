@@ -130,58 +130,47 @@ export default function ProductGrid({ products, onAddToCart, onReset }: ProductG
     };
 
     return (
-        <div className="md:col-span-3 md:px-0 px-4">
-
-
-            <div className="mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <p className="text-sm pt-2 text-muted-foreground">
-                    Menampilkan {startIndex + 1}-{Math.min(endIndex, sortedProducts.length)} dari {sortedProducts.length} produk
+        <div className="w-full">
+            <div className="mb-4 flex items-center justify-between gap-2">
+                <p className="text-xs text-muted-foreground tabular-nums">
+                    Menampilkan {sortedProducts.length > 0 ? startIndex + 1 : 0}-{Math.min(endIndex, sortedProducts.length)} dari {sortedProducts.length} produk
                 </p>
-                <div className="hidden md:flex flex-col sm:flex-row items-start sm:items-center gap-2 w-full sm:w-auto">
-                    <div className="flex items-center gap-2 w-full sm:w-auto">
-                        <p className="text-sm whitespace-nowrap">Baris:</p>
-                        <Select value={itemsPerPage.toString()} onValueChange={handleItemsPerPageChange}>
-                            <SelectTrigger className="w-full sm:w-24 rounded-full border-border/50 bg-card shadow-none hover:border-primary/40 focus:ring-primary/20 transition-all">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    <SelectItem value="9">9</SelectItem>
-                                    <SelectItem value="12">12</SelectItem>
-                                    <SelectItem value="24">24</SelectItem>
-                                    <SelectItem value="96">96</SelectItem>
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="flex items-center gap-2 w-full sm:w-auto">
-                        <p className="text-sm whitespace-nowrap">Urutkan:</p>
-                        <Select value={sortBy} onValueChange={handleSortChange}>
-                            <SelectTrigger className="w-full sm:w-48 rounded-full border-border/50 bg-card shadow-none hover:border-primary/40 focus:ring-primary/20 transition-all">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    <SelectLabel>Urutan</SelectLabel>
-                                    <SelectItem value="default">Default</SelectItem>
-                                    <SelectItem value="name-asc">Nama (A-Z)</SelectItem>
-                                    <SelectItem value="name-desc">Nama (Z-A)</SelectItem>
-                                    <SelectItem value="price-low">Harga (Termurah)</SelectItem>
-                                    <SelectItem value="price-high">Harga (Termahal)</SelectItem>
-                                    <SelectItem value="capacity-low">Ampere (Terendah)</SelectItem>
-                                    <SelectItem value="capacity-high">Ampere (Tertinggi)</SelectItem>
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
-                    </div>
+                <div className="flex items-center gap-2">
+                    <Select value={itemsPerPage.toString()} onValueChange={handleItemsPerPageChange}>
+                        <SelectTrigger className="w-16 h-8 rounded-lg border-border/80 bg-background shadow-none text-xs">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectGroup>
+                                <SelectItem value="6">6</SelectItem>
+                                <SelectItem value="8">8</SelectItem>
+                                <SelectItem value="12">12</SelectItem>
+                                <SelectItem value="24">24</SelectItem>
+                            </SelectGroup>
+                        </SelectContent>
+                    </Select>
+                    <Select value={sortBy} onValueChange={handleSortChange}>
+                        <SelectTrigger className="w-36 sm:w-40 h-8 rounded-lg border-border/80 bg-background shadow-none text-xs">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectGroup>
+                                <SelectLabel>Urutan</SelectLabel>
+                                <SelectItem value="default">Default</SelectItem>
+                                <SelectItem value="name-asc">Nama (A-Z)</SelectItem>
+                                <SelectItem value="name-desc">Nama (Z-A)</SelectItem>
+                                <SelectItem value="capacity-low">Ampere (Terendah)</SelectItem>
+                                <SelectItem value="capacity-high">Ampere (Tertinggi)</SelectItem>
+                            </SelectGroup>
+                        </SelectContent>
+                    </Select>
                 </div>
             </div>
-
 
             {currentProducts.length > 0 ? (
                 <>
                     <motion.div
-                        className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"

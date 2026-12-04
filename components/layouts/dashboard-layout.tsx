@@ -14,10 +14,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     "--header-height": "3.5rem",
                 } as React.CSSProperties
             }
-            className="bg-[#f5f5f7] dark:bg-background"
+            className="bg-neutral-100/70 dark:bg-background"
         >
             <AppSidebar />
-            <SidebarInset className="bg-[#fbfbfd] dark:bg-background/90 min-h-screen flex flex-col">
+            <SidebarInset className="bg-neutral-100/70 dark:bg-background min-h-screen flex flex-col">
                 <SiteHeader />
                 <div className="flex-1 w-full">
                     {children}

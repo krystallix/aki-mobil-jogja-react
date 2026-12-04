@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight, Recycle, ShieldCheck, Truck } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,7 +16,6 @@ interface Slide {
     eyebrow: string
     title: string
     subtitle: string
-    bg: string
     image: string
     imageAlt: string
     ctaLabel: string
@@ -29,7 +28,6 @@ const slides: Slide[] = [
         eyebrow: "Layanan 24 Jam · Antar Pasang",
         title: "Aki Soak?\nHubungi Kami!",
         subtitle: "Teknisi berpengalaman. Harga transparan. Garansi resmi.",
-        bg: "from-indigo-800 via-indigo-850 to-indigo-700",
         image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/first_hero.png",
         imageAlt: "Siswanto Aki",
         ctaLabel: "Konsultasi Gratis",
@@ -40,7 +38,6 @@ const slides: Slide[] = [
         eyebrow: "Aki Kering · Maintenance Free",
         title: "Bebas\nPerawatan",
         subtitle: "Tanpa isi ulang air aki. Tahan lama 2–3× lebih panjang dari aki konvensional.",
-        bg: "from-zinc-950 via-zinc-900 to-zinc-700",
         image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/kering.webp",
         imageAlt: "Aki Kering MF",
         ctaLabel: "Lihat Produk",
@@ -51,7 +48,6 @@ const slides: Slide[] = [
         eyebrow: "Aki Basah · Paling Ekonomis",
         title: "Harga\nTerjangkau",
         subtitle: "Pilihan paling hemat untuk kendaraan harian. Tersedia di semua tipe.",
-        bg: "from-blue-950 via-blue-900 to-blue-700",
         image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/basah.webp",
         imageAlt: "Aki Basah",
         ctaLabel: "Lihat Produk",
@@ -62,7 +58,6 @@ const slides: Slide[] = [
         eyebrow: "Aki Hybrid · Teknologi Terkini",
         title: "Seimbang\nPerforma & Harga",
         subtitle: "Kombinasi teknologi kering & basah. Performa stabil, perawatan minimal.",
-        bg: "from-green-950 via-green-900 to-green-700",
         image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/hybrid.webp",
         imageAlt: "Aki Hybrid",
         ctaLabel: "Lihat Produk",
@@ -70,7 +65,7 @@ const slides: Slide[] = [
     },
 ]
 
-const AUTOPLAY_MS = 5000
+const AUTOPLAY_MS = 5500
 
 export default function HeroSection() {
     const [current, setCurrent] = useState(0)
@@ -94,214 +89,153 @@ export default function HeroSection() {
     const slide = slides[current]
 
     return (
-        <section className="pt-24 pb-6 lg:pt-28 lg:pb-10">
+        <section
+            className="pt-20 pb-8 lg:pt-24 lg:pb-12 bg-background"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+        >
             <h1 className="sr-only">
                 Toko Aki Mobil Jogja &amp; Bantul 24 Jam — Antar Pasang Gratis, Tukar Tambah, Setrum &amp; Jumper Aki | Siswanto Aki
             </h1>
-            <div className={`container mx-auto px-4 lg:px-6 max-w-7xl ${slide.id === 'intro' ? 'overflow-visible' : ''}`}>
-                {/* Banner Card */}
-                <motion.div
-                    drag="x"
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.1}
-                    onDragEnd={(_, info) => {
-                        const swipeThreshold = 50;
-                        if (info.offset.x > swipeThreshold) {
-                            prev();
-                        } else if (info.offset.x < -swipeThreshold) {
-                            next();
-                        }
-                    }}
-                    onMouseEnter={() => setPaused(true)}
-                    onMouseLeave={() => setPaused(false)}
-                    className={`relative rounded-2xl lg:rounded-3xl cursor-pointer select-none min-h-[160px] lg:min-h-[400px] ${slide.id === 'intro' ? 'overflow-visible' : 'overflow-hidden'}`}
-                >
-                    {/* Animated Background — clipped to card */}
-                    <div className="absolute inset-0 rounded-2xl lg:rounded-3xl overflow-hidden">
-                        <AnimatePresence custom={direction} mode="sync">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    {/* Left Column — Editorial Copy & Actions */}
+                    <div className="lg:col-span-6 flex flex-col justify-center">
+                        <AnimatePresence mode="wait">
                             <motion.div
-                                key={`bg-${slide.id}`}
-                                custom={direction}
-                                initial={{ x: direction > 0 ? "100%" : "-100%" }}
-                                animate={{ x: "0%" }}
-                                exit={{ x: direction > 0 ? "-100%" : "100%" }}
-                                transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
-                                className={`absolute inset-0 bg-linear-to-r ${slide.bg}`}
+                                key={`text-${slide.id}`}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -6 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             >
-                                {/* Radial glow highlight */}
-                                <div className="absolute inset-0" style={{
-                                    background: "radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 65%)"
-                                }} />
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
+                                {/* Eyebrow */}
+                                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-muted-foreground mb-4">
+                                    {slide.eyebrow}
+                                </p>
 
-                    {/* Content Row */}
-                    <div className="relative z-10 flex items-stretch h-full min-h-[160px] lg:min-h-[400px]">
-                        {/* Left — Text */}
-                        <div className="flex flex-col justify-center px-5 py-4 lg:px-12 lg:py-10 flex-1 min-w-0 max-w-[58%] lg:max-w-[50%] z-10">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={`text-${slide.id}`}
-                                    initial={{ opacity: 0, y: 12 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -8 }}
-                                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                                >
-                                    {/* Eyebrow */}
-                                    <p className="text-[8px] lg:text-[11px] font-bold tracking-[0.12em] uppercase text-white/55 mb-1.5 lg:mb-3 leading-none">
-                                        {slide.eyebrow}
-                                    </p>
+                                {/* Title */}
+                                <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-foreground leading-[1.06] mb-5 whitespace-pre-line">
+                                    {slide.title}
+                                </h2>
 
-                                    {/* Title */}
-                                    <h2 className="text-xl sm:text-2xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.05] mb-3 lg:mb-5 whitespace-pre-line">
-                                        {slide.title}
-                                    </h2>
+                                {/* Subtitle */}
+                                <p className="text-sm lg:text-base text-muted-foreground leading-relaxed mb-7 max-w-md">
+                                    {slide.subtitle}
+                                </p>
 
-                                    {/* Subtitle — hidden on mobile */}
-                                    <p className="hidden lg:block text-sm text-white/60 leading-relaxed mb-7 max-w-xs">
-                                        {slide.subtitle}
-                                    </p>
-
-                                    {/* CTA */}
+                                {/* Actions */}
+                                <div className="flex flex-wrap items-center gap-3">
                                     {slide.id === "intro" ? (
-                                        <a
-                                            href={slide.ctaHref}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="relative z-40 inline-flex items-center gap-1.5 lg:gap-2 px-4 py-2 lg:px-6 lg:py-3 rounded-lg lg:rounded-2xl font-bold text-[10px] lg:text-sm transition-all duration-300 hover:bg-green-500 active:scale-[0.98] w-fit bg-green-600 text-white shadow-lg shadow-black/20"
-                                        >
-                                            <FaWhatsapp className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-                                            {slide.ctaLabel}
-                                            <ArrowRight className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
-                                        </a>
+                                        <>
+                                            <a
+                                                href={slide.ctaHref}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 h-11 px-5 rounded-md font-semibold text-xs lg:text-sm transition-colors duration-200 bg-neutral-950 hover:bg-neutral-800 text-white active:scale-[0.98]"
+                                            >
+                                                <FaWhatsapp className="w-4 h-4" />
+                                                {slide.ctaLabel}
+                                                <ArrowRight className="w-3.5 h-3.5" />
+                                            </a>
+                                            <Link
+                                                href="/rekomendasi-aki"
+                                                className="inline-flex items-center gap-2 h-11 px-5 rounded-md font-semibold text-xs lg:text-sm transition-colors duration-200 border border-border bg-background hover:bg-muted text-foreground"
+                                            >
+                                                Rekomendasi Aki
+                                            </Link>
+                                        </>
                                     ) : (
-                                        <div className="flex flex-wrap items-center gap-2 relative z-40">
-                                            <Link href={slide.ctaHref}>
-                                                <span
-                                                    className="inline-flex items-center gap-1.5 lg:gap-2 px-4 py-2 lg:px-6 lg:py-3 rounded-lg lg:rounded-2xl font-bold text-[10px] lg:text-sm transition-all duration-300 hover:bg-white/90 active:scale-[0.98] w-fit bg-white text-zinc-950 shadow-lg shadow-black/10"
-                                                >
-                                                    {slide.ctaLabel}
-                                                    <ArrowRight className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
-                                                </span>
+                                        <>
+                                            <Link
+                                                href={slide.ctaHref}
+                                                className="inline-flex items-center gap-2 h-11 px-5 rounded-md font-semibold text-xs lg:text-sm transition-colors duration-200 bg-neutral-950 hover:bg-neutral-800 text-white active:scale-[0.98]"
+                                            >
+                                                {slide.ctaLabel}
+                                                <ArrowRight className="w-3.5 h-3.5" />
                                             </Link>
                                             <a
                                                 href={whatsappUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 px-3 py-2 lg:px-5 lg:py-3 rounded-lg lg:rounded-2xl font-bold text-[10px] lg:text-sm transition-all duration-300 bg-green-600 hover:bg-green-500 text-white shadow-lg shadow-black/10"
+                                                className="inline-flex items-center gap-2 h-11 px-5 rounded-md font-semibold text-xs lg:text-sm transition-colors duration-200 border border-border bg-background hover:bg-muted text-foreground"
                                             >
-                                                <FaWhatsapp className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+                                                <FaWhatsapp className="w-4 h-4 text-primary" />
                                                 Tanya WA
                                             </a>
-                                        </div>
+                                        </>
                                     )}
+                                </div>
+                            </motion.div>
+                        </AnimatePresence>
+
+                        {/* Micro Trust Strip */}
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-4 border-t border-border/60 text-xs text-muted-foreground">
+                            <span className="inline-flex items-center gap-1.5">
+                                <Truck className="size-3.5 text-foreground/70 shrink-0" />
+                                Gratis antar pasang
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <Recycle className="size-3.5 text-foreground/70 shrink-0" />
+                                Tukar tambah aki
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <ShieldCheck className="size-3.5 text-foreground/70 shrink-0" />
+                                Garansi resmi
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Right Column — Transparent Large Product Visual (Desktop Only) */}
+                    <div className="hidden lg:block lg:col-span-6">
+                        <motion.div
+                            drag="x"
+                            dragConstraints={{ left: 0, right: 0 }}
+                            dragElastic={0.1}
+                            onDragEnd={(_, info) => {
+                                if (info.offset.x > 50) prev()
+                                else if (info.offset.x < -50) next()
+                            }}
+                            className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
+                        >
+                            <AnimatePresence custom={direction} mode="wait">
+                                <motion.div
+                                    key={`img-${slide.id}`}
+                                    custom={direction}
+                                    initial={{ opacity: 0, x: direction > 0 ? 24 : -24, scale: 0.96 }}
+                                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                                    exit={{ opacity: 0, x: direction > 0 ? -18 : 18, scale: 0.96 }}
+                                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                    className="relative w-full h-full"
+                                >
+                                    <Image
+                                        src={slide.image}
+                                        alt={slide.imageAlt}
+                                        fill
+                                        className={`object-contain object-center ${slide.id === "intro" ? "scale-115 sm:scale-120 lg:scale-130" : "scale-105 lg:scale-110"}`}
+                                        priority={current === 0}
+                                        sizes="(max-width: 1024px) 100vw, 55vw"
+                                    />
                                 </motion.div>
                             </AnimatePresence>
+                        </motion.div>
+
+                        {/* Minimal Slide Indicator Dots Only */}
+                        <div className="flex items-center justify-center gap-1.5 pt-3">
+                            {slides.map((s, i) => (
+                                <button
+                                    key={s.id}
+                                    onClick={() => goTo(i)}
+                                    aria-label={`Slide ${i + 1}`}
+                                    className={`rounded-full transition-all duration-300 ${i === current
+                                        ? "w-5 h-1.5 bg-foreground"
+                                        : "w-1.5 h-1.5 bg-border hover:bg-muted-foreground"
+                                        }`}
+                                />
+                            ))}
                         </div>
-
-                        {/* Right — Product Image */}
-                        {slide.id === 'intro' ? (
-                            // Breakout image — absolutely positioned to overflow above & beyond card
-                            <>
-                                {/* Spacer to hold the right column layout */}
-                                <div className="flex-1" />
-                                {/* The actual image, absolutely positioned to escape the card */}
-                                <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={`img-${slide.id}`}
-                                        initial={{ opacity: 0, y: 30, scale: 0.88 }}
-                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                                        className="absolute z-20 pointer-events-none"
-                                        style={{
-                                            right: "-10%",
-                                            bottom: "-20%",
-                                            width: "63%",
-                                        }}
-                                    >
-                                        <Image
-                                            src={slide.image}
-                                            alt={slide.imageAlt}
-                                            width={900}
-                                            height={640}
-                                            className="w-full h-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
-                                            priority
-                                            sizes="(max-width: 768px) 60vw, 55vw"
-                                        />
-                                    </motion.div>
-                                </AnimatePresence>
-                            </>
-                        ) : (
-                            // Normal image for other slides
-                            <div className="relative flex-1 flex items-center justify-center overflow-hidden">
-                                <AnimatePresence custom={direction} mode="wait">
-                                    <motion.div
-                                        key={`img-${slide.id}`}
-                                        custom={direction}
-                                        initial={{ opacity: 0, x: direction > 0 ? 30 : -30, scale: 0.95 }}
-                                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                                        exit={{ opacity: 0, x: direction > 0 ? -20 : 20, scale: 0.95 }}
-                                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                                        className="absolute inset-0"
-                                    >
-                                        <Image
-                                            src={slide.image}
-                                            alt={slide.imageAlt}
-                                            fill
-                                            className="object-contain object-center drop-shadow-2xl p-3 lg:p-6"
-                                            priority={current === 0}
-                                            sizes="(max-width: 768px) 42vw, 38vw"
-                                        />
-                                    </motion.div>
-                                </AnimatePresence>
-                            </div>
-                        )}
                     </div>
-
-                    {/* Navigation Chevrons - Desktop Only */}
-                    <button
-                        onClick={(e) => { e.stopPropagation(); prev(); }}
-                        className="absolute left-1 top-1/2 -translate-y-1/2 z-40 p-2 text-white/20 hover:text-white/60 transition-all duration-300 hidden lg:block active:scale-90"
-                        aria-label="Previous slide"
-                    >
-                        <ChevronLeft className="size-16" strokeWidth={1} />
-                    </button>
-                    <button
-                        onClick={(e) => { e.stopPropagation(); next(); }}
-                        className="absolute right-1 top-1/2 -translate-y-1/2 z-40 p-2 text-white/20 hover:text-white/60 transition-all duration-300 hidden lg:block active:scale-90"
-                        aria-label="Next slide"
-                    >
-                        <ChevronRight className="size-16" strokeWidth={1} />
-                    </button>
-
-                    {/* Dot Navigation */}
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2">
-                        {slides.map((s, i) => (
-                            <button
-                                key={s.id}
-                                onClick={() => goTo(i)}
-                                aria-label={`Slide ${i + 1}`}
-                                className={`rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${i === current
-                                    ? "w-6 h-2 bg-white"
-                                    : "w-2 h-2 bg-white/40 hover:bg-white/60"
-                                    }`}
-                            />
-                        ))}
-                    </div>
-
-                    {/* Progress bar */}
-                    {!paused && (
-                        <motion.div
-                            key={`prog-${current}`}
-                            className="absolute bottom-0 left-0 h-0.5 bg-white/30 z-20"
-                            initial={{ width: "0%" }}
-                            animate={{ width: "100%" }}
-                            transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-                        />
-                    )}
-                </motion.div>
+                </div>
             </div>
         </section>
     )

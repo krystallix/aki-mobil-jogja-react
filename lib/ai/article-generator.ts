@@ -4,10 +4,12 @@ export interface GenerateTitleSuggestionsInput {
 
 export interface GenerateFullArticleInput {
   title: string
+  existingCategories?: string[]
 }
 
 export interface GenerateFullArticleOutput {
   slug: string
+  kategori: string
   tags: string[]
   content: string
   excerpt: string
@@ -127,7 +129,32 @@ Satu judul per baris, tanpa nomor, tanpa bullet, tanpa tanda petik.
     .slice(0, 5)
 }
 
+function normalizeKategori(raw: string, existingCategories: string[] = []): string {
+  const cleaned = raw.trim()
+  if (!cleaned) return existingCategories[0] || "Umum"
+
+  // If AI picked an existing category (case-insensitive), keep its exact casing
+  const matched = existingCategories.find(
+    (cat) => cat.trim().toLowerCase() === cleaned.toLowerCase()
+  )
+  if (matched) return matched.trim()
+
+  // Otherwise enforce strictly 1 concise word, Title Cased
+  const firstWord = cleaned.replace(/[^a-zA-Z0-9\s-]/g, "").trim().split(/\s+/)[0]
+  if (!firstWord) return "Umum"
+  return firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase()
+}
+
 export async function generateFullArticle(input: GenerateFullArticleInput): Promise<GenerateFullArticleOutput> {
+  const existingCategories = (input.existingCategories || [])
+    .map((c) => c.trim())
+    .filter(Boolean)
+
+  const categoryInstruction =
+    existingCategories.length > 0
+      ? `- Kategori WAJIB memprioritaskan salah satu kategori yang sudah ada berikut: ${existingCategories.map((c) => `"${c}"`).join(", ")}. Jika memang tidak ada yang cocok, buat kategori baru HANYA 1 kata, singkat namun mewakili topik (contoh: "Perawatan", "Panduan", "Servis", "Rekomendasi", "Darurat").`
+      : `- Kategori WAJIB hanya 1 kata, singkat namun mewakili topik artikel (contoh: "Perawatan", "Panduan", "Servis", "Rekomendasi", "Darurat").`
+
   const userPrompt = `
 Tulis artikel lengkap berdasarkan judul ini:
 "${input.title}"
@@ -135,12 +162,14 @@ Tulis artikel lengkap berdasarkan judul ini:
 Balas JSON valid saja:
 {
   "slug": "slug-artikel",
+  "kategori": "Kategori",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
   "excerpt": "meta description 140-160 karakter",
   "content": "HTML artikel"
 }
 
 Aturan artikel:
+${categoryInstruction}
 - Bahasa manusia, natural, tidak kaku, tidak AI slop.
 - Panjang 900-1300 kata.
 - Jangan pakai <h1>.
@@ -162,6 +191,7 @@ Aturan artikel:
     const parsed = JSON.parse(cleanJson(raw))
     return {
       slug: normalizeSlug(String(parsed.slug || input.title)),
+      kategori: normalizeKategori(String(parsed.kategori || ""), existingCategories),
       tags: Array.isArray(parsed.tags) ? parsed.tags.map(String).slice(0, 7) : [],
       excerpt: String(parsed.excerpt || "").slice(0, 170),
       content: String(parsed.content || ""),

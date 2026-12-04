@@ -72,11 +72,11 @@ export const columns: ColumnDef<Battery>[] = [
             if (kategori) {
                 const kategoriLower = kategori.toLowerCase()
                 if (kategoriLower.includes("basah")) {
-                    bgColor = "bg-blue-200"
+                    bgColor = "bg-neutral-200 text-neutral-900"
                 } else if (kategoriLower.includes("mf") || kategoriLower.includes("kering")) {
-                    bgColor = "bg-lime-200"
+                    bgColor = "bg-primary/10 text-primary"
                 } else if (kategoriLower.includes("jasa")) {
-                    bgColor = "bg-purple-200"
+                    bgColor = "bg-neutral-100 text-neutral-700"
                 }
             }
 

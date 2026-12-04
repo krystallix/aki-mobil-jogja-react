@@ -27,20 +27,20 @@ export default function InvoicePageClient() {
     };
 
     return (
-        <div className="min-h-screen bg-[#f5f6fa] flex flex-col">
+        <div className="min-h-screen bg-neutral-50 flex flex-col">
             {/* Header */}
-            <header className="bg-white border-b border-gray-200 shadow-sm">
+            <header className="bg-background border-b border-border shadow-2xs">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 sm:gap-3">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#0f3460] rounded-lg flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 bg-primary rounded-lg flex items-center justify-center shrink-0">
                             <img src="/logo-light.svg" alt="Siswanto Aki" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
                         </div>
-                        <span className="text-base sm:text-lg font-black text-[#0f3460]">Siswanto Aki</span>
+                        <span className="text-base sm:text-lg font-black text-foreground">Siswanto Aki</span>
                     </Link>
-                    <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-500">
-                        <Link href="/" className="hover:text-[#0f3460] transition-colors">Beranda</Link>
-                        <Link href="/katalog" className="hover:text-[#0f3460] transition-colors">Katalog</Link>
-                        <Link href="/artikel" className="hover:text-[#0f3460] transition-colors">Artikel</Link>
+                    <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+                        <Link href="/" className="hover:text-primary transition-colors">Beranda</Link>
+                        <Link href="/katalog" className="hover:text-primary transition-colors">Katalog</Link>
+                        <Link href="/artikel" className="hover:text-primary transition-colors">Artikel</Link>
                     </nav>
                 </div>
             </header>
@@ -48,7 +48,7 @@ export default function InvoicePageClient() {
             {/* Main Content */}
             <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Hero Section */}
-                <div className="w-full bg-gradient-to-br from-[#0f3460] to-[#1a5276] text-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+                <div className="w-full bg-neutral-950 text-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
                     <div className="max-w-2xl mx-auto text-center">
                         <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6">
                             <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
@@ -62,14 +62,14 @@ export default function InvoicePageClient() {
                         <div className="flex items-center gap-1 bg-white/10 rounded-xl p-1 mt-6 sm:mt-8 max-w-xs mx-auto">
                             <button
                                 onClick={() => setMode("invoice")}
-                                className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors ${mode === "invoice" ? "bg-white text-[#0f3460]" : "text-white/70 hover:text-white"}`}
+                                className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors ${mode === "invoice" ? "bg-white text-neutral-950" : "text-white/70 hover:text-white"}`}
                             >
                                 <FileSearch className="w-4 h-4" />
                                 No. Invoice
                             </button>
                             <button
                                 onClick={() => setMode("phone")}
-                                className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors ${mode === "phone" ? "bg-white text-[#0f3460]" : "text-white/70 hover:text-white"}`}
+                                className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors ${mode === "phone" ? "bg-white text-neutral-950" : "text-white/70 hover:text-white"}`}
                             >
                                 <Smartphone className="w-4 h-4" />
                                 No. HP
@@ -81,9 +81,9 @@ export default function InvoicePageClient() {
                             <div className="flex items-center gap-2 bg-white rounded-xl p-1.5 shadow-lg">
                                 <div className="flex-1 flex items-center gap-2 pl-3 sm:pl-4">
                                     {mode === "invoice" ? (
-                                        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 shrink-0" />
+                                        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-400 shrink-0" />
                                     ) : (
-                                        <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 shrink-0" />
+                                        <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-400 shrink-0" />
                                     )}
                                     {mode === "invoice" ? (
                                         <input
@@ -91,7 +91,7 @@ export default function InvoicePageClient() {
                                             value={invoiceId}
                                             onChange={(e) => setInvoiceId(e.target.value)}
                                             placeholder="Contoh: INV-001"
-                                            className="w-full py-2 text-gray-900 placeholder:text-gray-400 text-sm font-medium bg-transparent border-0 outline-none focus:ring-0"
+                                            className="w-full py-2 text-neutral-900 placeholder:text-neutral-400 text-sm font-medium bg-transparent border-0 outline-none focus:ring-0"
                                         />
                                     ) : (
                                         <input
@@ -99,13 +99,13 @@ export default function InvoicePageClient() {
                                             value={phone}
                                             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                                             placeholder="Contoh: 08123456789"
-                                            className="w-full py-2 text-gray-900 placeholder:text-gray-400 text-sm font-medium bg-transparent border-0 outline-none focus:ring-0"
+                                            className="w-full py-2 text-neutral-900 placeholder:text-neutral-400 text-sm font-medium bg-transparent border-0 outline-none focus:ring-0"
                                         />
                                     )}
                                 </div>
                                 <button
                                     type="submit"
-                                    className="bg-[#0f3460] text-white px-4 sm:px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-[#0a2540] transition-colors flex items-center gap-2 shrink-0"
+                                    className="bg-primary text-primary-foreground px-4 sm:px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-primary/90 transition-colors flex items-center gap-2 shrink-0"
                                 >
                                     <span className="hidden sm:inline">Cari</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -124,8 +124,8 @@ export default function InvoicePageClient() {
                 <div className="w-full py-8 sm:py-12">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                         <div className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-gray-100">
-                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                             </div>
                             <h3 className="text-sm font-bold text-gray-900 mb-1">Cek Garansi</h3>
                             <p className="text-xs text-gray-500 leading-relaxed">
@@ -133,8 +133,8 @@ export default function InvoicePageClient() {
                             </p>
                         </div>
                         <div className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-gray-100">
-                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                                <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-muted rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                                <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
                             </div>
                             <h3 className="text-sm font-bold text-gray-900 mb-1">Riwayat Transaksi</h3>
                             <p className="text-xs text-gray-500 leading-relaxed">
@@ -142,8 +142,8 @@ export default function InvoicePageClient() {
                             </p>
                         </div>
                         <div className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-gray-100">
-                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-amber-50 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                                <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-muted rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                                <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
                             </div>
                             <h3 className="text-sm font-bold text-gray-900 mb-1">24 Jam Layanan</h3>
                             <p className="text-xs text-gray-500 leading-relaxed">

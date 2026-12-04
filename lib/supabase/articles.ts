@@ -26,6 +26,10 @@ export const fetchArticles = cache(async (filters: ArticleFilters = {}) => {
             query = query.or(`title.ilike.%${filters.searchQuery}%,content.ilike.%${filters.searchQuery}%`)
         }
 
+        if (filters.kategori) {
+            query = query.eq("kategori", filters.kategori)
+        }
+
         if (filters.tag) {
             query = query.contains("tags", [filters.tag])
         }

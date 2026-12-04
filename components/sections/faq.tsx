@@ -4,196 +4,115 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion"
-import { BatteryCharging, Check, Clock, CreditCard, Recycle, ShieldCheck, Truck, Wrench } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import JsonLd from "@/components/json-ld"
+
+const faqs = [
+    {
+        value: "pasang",
+        question: "Beli aki di sini dipasangin gratis gak?",
+        answer: "Gratis! Kami pasang langsung di tempat. Bahkan bisa kami antar sekalian pasang ke lokasi Anda, teknisi kami yang mengerjakan sampai kendaraan siap jalan lagi.",
+    },
+    {
+        value: "garansi",
+        question: "Ada garansi berapa lama ya?",
+        answer: "Semua aki di sini bergaransi resmi, mulai dari 1 bulan sampai 12 bulan tergantung merek dan tipenya. Garansi berlaku selama aki masih dalam kondisi pemakaian normal.",
+    },
+    {
+        value: "buka",
+        question: "Tokonya buka jam berapa aja?",
+        answer: "Kami melayani 24 jam setiap hari (termasuk hari libur) untuk layanan aki panggilan, antar pasang, dan darurat area Jogja & Bantul via WhatsApp. Anda juga bisa datang langsung ke toko kami di Pleret, Bantul.",
+    },
+    {
+        value: "setrum",
+        question: "Apakah melayani setrum/cas aki dan jumper aki panggilan?",
+        answer: "Ya, kami melayani jasa setrum/cas aki mobil maupun jumper aki panggilan 24 jam untuk area Jogja, Bantul, dan sekitarnya. Teknisi akan mengecek kondisi aki terlebih dahulu apakah masih layak disetrum atau perlu diganti.",
+    },
+    {
+        value: "tukar-tambah",
+        question: "Apakah bisa tukar tambah dengan aki lama?",
+        answer: "Bisa! Dengan tukar tambah aki bekas mobil Anda, harga aki baru menjadi jauh lebih hemat. Nilai potongan menyesuaikan kapasitas (Ah) dan kondisi aki lama Anda.",
+    },
+    {
+        value: "antar",
+        question: "Kalau mobil saya mogok di jalan, bisa diantar?",
+        answer: "Bisa! Langsung telepon atau WA ke nomor kami dan kirim lokasi Anda. Teknisi kami siap berangkat membawa aki yang sesuai dan langsung pasang di lokasi tanpa biaya tambahan.",
+    },
+    {
+        value: "cek",
+        question: "Bisa minta cek kondisi aki dulu sebelum beli?",
+        answer: "Bisa, malah kami sarankan dicek dulu. Kami memiliki alat tester untuk mengecek tegangan dan kondisi aki secara gratis, sehingga Anda tahu pasti apakah perlu ganti atau cukup di-charge.",
+    },
+    {
+        value: "bayar",
+        question: "Pembayarannya gimana? Bisa transfer atau cash?",
+        answer: "Fleksibel — bisa cash langsung atau transfer bank. Untuk layanan antar pasang, pembayaran dilakukan setelah pemasangan selesai dan kendaraan sudah menyala normal.",
+    },
+];
+
+const whatsappUrl = `https://wa.me/6281354007400?text=${encodeURIComponent('Halo Siswanto Aki, saya punya pertanyaan tentang aki mobil')}`;
 
 export default function FaqSections() {
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-            {
-                '@type': 'Question',
-                name: 'Beli aki di sini dipasangin gratis gak?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Gratis! Kami pasang langsung di tempat. Bahkan kalau mau, bisa kami anterin sekalian pasang ke lokasi kamu. Jadi tinggal duduk manis aja, teknisi kami yang ngerjain sampai mobilmu siap jalan lagi.',
-                },
+        mainEntity: faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
             },
-            {
-                '@type': 'Question',
-                name: 'Ada garansi berapa lama ya?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Semua aki di sini bergaransi, mulai dari 1 bulan sampai 12 bulan tergantung merek dan tipenya. Garansi berlaku selama aki masih dalam kondisi normal pemakaian.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Tokonya buka jam berapa aja?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Kami melayani 24 jam setiap hari (termasuk hari libur) untuk layanan aki panggilan, antar pasang, dan darurat area Jogja & Bantul via WhatsApp. Anda juga bisa datang langsung ke toko kami di Pleret, Bantul.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Apakah melayani setrum/cas aki dan jumper aki panggilan?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Ya, kami melayani jasa setrum/cas aki mobil maupun jumper aki panggilan 24 jam untuk area Jogja, Bantul, dan sekitarnya. Teknisi akan mengecek kondisi aki terlebih dahulu apakah masih layak disetrum atau perlu diganti.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Apakah bisa tukar tambah dengan aki lama?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Bisa! Dengan tukar tambah aki bekas mobil Anda, harga aki baru menjadi jauh lebih hemat. Nilai potongan menyesuaikan kapasitas (Ah) dan kondisi aki lama Anda.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Kalau motor/mobil saya mogok di jalan, bisa diantar?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Bisa! Langsung telepon atau WA ke nomor kami, kasih tau lokasi kamu. Teknisi kami siap berangkat bawa aki yang pas buat kendaraan kamu, langsung pasang di lokasi. Layanan antar pasang ini gratis, tidak ada charge tambahan.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Bisa minta cek kondisi aki dulu sebelum beli?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Bisa, malah kami sarankan dicek dulu. Kami punya alat tester buat ngecek tegangan dan kondisi aki kamu. Gratis pemeriksaannya. Jadi kamu bisa tau pasti apakah aki emang harus ganti atau cuma perlu di-charge aja.',
-                },
-            },
-            {
-                '@type': 'Question',
-                name: 'Pembayarannya gimana? Bisa transfer atau cash?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Fleksibel! Bisa cash langsung atau transfer bank. Kalau pesan antar pasang, bayarnya pas teknisi datang setelah pemasangan selesai dan mobilmu sudah nyala. Tinggal pilih mana yang lebih nyaman.',
-                },
-            },
-        ],
+        })),
     };
 
     return (
-        <section className="py-12 lg:py-20 bg-card/20 border-t border-border/50">
+        <section className="py-10 lg:py-14 bg-background">
             <JsonLd data={faqSchema} />
-            <div className="container mx-auto max-w-[900px] px-4">
-                <div className="flex w-full justify-center py-8 md:py-10">
-                    <div className="text-center">
-                        <h2 className="font-extrabold tracking-tight leading-tight text-3xl md:text-5xl text-foreground mb-3">
+            <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    {/* Left Sticky Header */}
+                    <div className="lg:col-span-4 lg:sticky lg:top-24">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-2.5">
+                            FAQ
+                        </p>
+                        <h2 className="font-bold tracking-tight leading-[1.1] text-3xl lg:text-4xl text-foreground text-balance">
                             Frequently Asked Questions
                         </h2>
-                        <p className="text-sm text-muted-foreground font-light">
+                        <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
                             Pertanyaan yang sering ditanyakan pelanggan kami.
                         </p>
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                        >
+                            Tanya langsung via WhatsApp
+                            <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                    </div>
+
+                    {/* Right Hairline Accordion */}
+                    <div className="lg:col-span-8">
+                        <Accordion
+                            type="single"
+                            collapsible
+                            className="w-full border-t border-border divide-y divide-border"
+                        >
+                            {faqs.map((item) => (
+                                <AccordionItem key={item.value} value={item.value} className="border-b-0">
+                                    <AccordionTrigger className="py-4 hover:no-underline text-sm lg:text-[15px] font-semibold text-left text-foreground hover:text-primary transition-colors">
+                                        {item.question}
+                                    </AccordionTrigger>
+                                    <AccordionContent className="text-muted-foreground text-sm pb-4 pt-0 leading-relaxed max-w-2xl">
+                                        {item.answer}
+                                    </AccordionContent>
+                                </AccordionItem>
+                            ))}
+                        </Accordion>
                     </div>
                 </div>
-                <Accordion
-                    type="single"
-                    collapsible
-                    className="w-full bg-card border border-border/50 rounded-2xl shadow-sm overflow-hidden"
-                >
-                    <AccordionItem value="pasang" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <Wrench className="size-4 lg:size-5" />
-                            </div>
-                            Beli aki di sini dipasangin gratis gak?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Gratis dong! Kita pasangin langsung di tempat. Bahkan kalau mau, bisa kita anterin sekalian pasang ke lokasi kamu. Jadi tinggal duduk manis aja, teknisi kita yang ngerjain sampai mobilmu siap jalan lagi.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="garansi" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <ShieldCheck className="size-4 lg:size-5" />
-                            </div>
-                            Ada garansi berapa lama ya?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base pb-4 leading-relaxed">
-                            Semua aki di sini bergaransi kok, mulai dari 1 bulan sampai 12 bulan tergantung merek dan tipenya. Garansi berlaku selama aki masih dalam kondisi normal pemakaian.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="buka" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <Clock className="size-4 lg:size-5" />
-                            </div>
-                            Tokonya buka jam berapa aja?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Kami melayani 24 jam setiap hari (termasuk hari libur) untuk layanan aki panggilan, antar pasang, dan darurat area Jogja &amp; Bantul via WhatsApp. Anda juga bisa datang langsung ke toko kami di Pleret, Bantul.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="setrum" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <BatteryCharging className="size-4 lg:size-5" />
-                            </div>
-                            Apakah melayani setrum/cas aki dan jumper aki panggilan?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Ya, kami melayani jasa setrum/cas aki mobil maupun jumper aki panggilan 24 jam untuk area Jogja, Bantul, dan sekitarnya. Teknisi akan mengecek kondisi aki terlebih dahulu apakah masih layak disetrum atau perlu diganti.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="tukar-tambah" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <Recycle className="size-4 lg:size-5" />
-                            </div>
-                            Apakah bisa tukar tambah dengan aki lama?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Bisa! Dengan tukar tambah aki bekas mobil Anda, harga aki baru menjadi jauh lebih hemat. Nilai potongan menyesuaikan kapasitas (Ah) dan kondisi aki lama Anda.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="antar" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <Truck className="size-4 lg:size-5" />
-                            </div>
-                            Kalau motor/mobil saya mogok di jalan, bisa diantar?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Bisa banget! Langsung aja telepon atau WA ke nomor kita, kasih tau lokasi kamu di mana. Teknisi kita siap berangkat bawa aki yang pas buat kendaraan kamu, langsung pasang di lokasi. Layanan antar pasang ini gratis ya, gak ada charge tambahan.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="cek" className="border-b border-border/50 px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <Check className="size-4 lg:size-5" />
-                            </div>
-                            Bisa minta cek kondisi aki dulu sebelum beli?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Bisa dong, malah kita saranin dicek dulu. Kita punya alat tester buat ngecek tegangan dan kondisi aki kamu. Gratis kok pemeriksaannya. Jadi kamu bisa tau pasti apakah aki emang harus ganti atau cuma perlu di-charge aja.
-                        </AccordionContent>
-                    </AccordionItem>
-
-                    <AccordionItem value="bayar" className="px-6">
-                        <AccordionTrigger className="py-4 hover:no-underline text-base lg:text-lg text-left flex items-center gap-4 text-foreground hover:text-primary transition-colors">
-                            <div className="p-2 border border-border/50 rounded-lg bg-muted/50 text-muted-foreground shrink-0">
-                                <CreditCard className="size-4 lg:size-5" />
-                            </div>
-                            Pembayarannya gimana? Bisa transfer atau cash?
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground text-base p-4 leading-relaxed">
-                            Fleksibel! Bisa cash langsung atau transfer bank. Kalau pesan antar pasang, nanti bayarnya pas teknisi datang setelah pemasangan selesai dan mobilmu udah nyala. Tinggal pilih mana yang lebih nyaman buat kamu.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
             </div>
         </section>
     )

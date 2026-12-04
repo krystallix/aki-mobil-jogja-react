@@ -24,7 +24,7 @@ export default function LoginPage() {
           alt="Image"
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />
-        <div className="absolute inset-0 bg-primary/50"></div>
+        <div className="absolute inset-0 bg-neutral-950/35"></div>
       </div>
     </div>
   )

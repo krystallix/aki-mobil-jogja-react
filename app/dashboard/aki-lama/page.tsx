@@ -156,7 +156,7 @@ export default function AkiLamaPage() {
                             <p className="text-sm text-muted-foreground mt-1 font-medium">Manage trade-in scrap batteries or add manual stock items.</p>
                         </div>
                         <div className="flex items-center gap-3">
-                            <Button onClick={() => setIsAddOpen(true)} className="rounded-lg font-bold px-4 bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">
+                            <Button onClick={() => setIsAddOpen(true)} className="rounded-lg font-bold px-4 bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs">
                                 <Plus className="w-4 h-4 mr-2" />
                                 Add Manual Item
                             </Button>
@@ -167,8 +167,8 @@ export default function AkiLamaPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Card className="border border-neutral-200/80 dark:border-border/60 shadow-[0_1px_3px_rgba(0,0,0,0.04)] rounded-2xl bg-white dark:bg-card overflow-hidden">
                             <CardContent className="p-5 flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
-                                    <BatteryCharging className="w-6 h-6 text-amber-600" />
+                                <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                                    <BatteryCharging className="w-6 h-6 text-foreground" />
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Total Valuation (Unsold)</p>
@@ -178,8 +178,8 @@ export default function AkiLamaPage() {
                         </Card>
                         <Card className="border border-neutral-200/80 dark:border-border/60 shadow-[0_1px_3px_rgba(0,0,0,0.04)] rounded-2xl bg-white dark:bg-card overflow-hidden">
                             <CardContent className="p-5 flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center shrink-0">
-                                    <Repeat2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+                                <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                                    <Repeat2 className="w-6 h-6 text-foreground" />
                                 </div>
                                 <div>
                                     <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Total Quantity (Unsold)</p>
@@ -229,7 +229,7 @@ export default function AkiLamaPage() {
                         <div className="p-0">
                             {isLoading ? (
                                 <div className="flex items-center justify-center py-12">
-                                    <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                                    <Loader2 className="w-8 h-8 animate-spin text-foreground" />
                                 </div>
                             ) : filteredList.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-16 text-center px-4">
@@ -244,7 +244,7 @@ export default function AkiLamaPage() {
                                     {filteredList.map((item) => (
                                         <div key={item.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 md:p-5 hover:bg-neutral-50/60 dark:hover:bg-muted/10 transition-colors gap-4">
                                             <div className="flex-1 min-w-0 flex items-start gap-3">
-                                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${item.status === 'belum_dijual' ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/40' : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40'}`}>
+                                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${item.status === 'belum_dijual' ? 'bg-muted text-foreground' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'}`}>
                                                     {item.status === 'belum_dijual' ? <Clock className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                                                 </div>
                                                 <div>
@@ -335,7 +335,7 @@ export default function AkiLamaPage() {
                     </div>
                     <DialogFooter>
                         <Button variant="outline" className="rounded-lg font-semibold" onClick={() => setIsAddOpen(false)}>Cancel</Button>
-                        <Button onClick={handleAddManual} disabled={isSaving} className="rounded-lg font-semibold px-5 bg-indigo-600 hover:bg-indigo-700 text-white">
+                        <Button onClick={handleAddManual} disabled={isSaving} className="rounded-lg font-semibold px-5 bg-primary hover:bg-primary/90 text-primary-foreground">
                             {isSaving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
                             Save
                         </Button>

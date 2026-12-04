@@ -18,7 +18,7 @@ export default function NotFound() {
                 </p>
                 <Link
                     href="/artikel"
-                    className="inline-block bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors"
+                    className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition-colors"
                 >
                     Kembali ke Artikel
                 </Link>

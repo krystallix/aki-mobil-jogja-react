@@ -64,6 +64,7 @@ const DEFAULT_FORM: ArticleData = {
     content: '',
     excerpt: '',
     featured_image: '',
+    kategori: '',
     tags: [],
     status: 'draft',
     created_at: new Date().toISOString()
@@ -73,6 +74,7 @@ export default function ArtikelPage() {
     const [articles, setArticles] = useState<ArticleData[]>([]);
     const [isLoadingList, setIsLoadingList] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
 
     const [formData, setFormData] = useState<ArticleData>(DEFAULT_FORM);
     const [isSaving, setIsSaving] = useState(false);
@@ -254,6 +256,7 @@ export default function ArtikelPage() {
     const handleSelectArticle = (article: ArticleData) => {
         setFormData({
             ...article,
+            kategori: article.kategori || '',
             tags: article.tags || []
         });
         setImageUrl('');
@@ -356,9 +359,27 @@ export default function ArtikelPage() {
         }
     };
 
-    const filteredArticles = articles.filter(a =>
-        a.title.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    const availableCategories = Array.from(
+        new Set(articles.map(a => a.kategori?.trim() || 'Umum'))
+    ).sort();
+
+    const dynamicCategories = Array.from(
+        new Set(
+            articles
+                .map(a => a.kategori?.trim())
+                .filter((k): k is string => Boolean(k))
+        )
+    ).sort();
+
+    const filteredArticles = articles.filter(a => {
+        const cat = a.kategori?.trim() || 'Umum';
+        const matchSearch =
+            a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            cat.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchCategory =
+            selectedCategoryFilter === 'all' || cat === selectedCategoryFilter;
+        return matchSearch && matchCategory;
+    });
 
     return (
         <DashboardLayout>
@@ -373,7 +394,7 @@ export default function ArtikelPage() {
                                     <h2 className="text-base font-bold tracking-tight text-foreground">Artikel</h2>
                                     <p className="text-[11px] text-muted-foreground">{articles.length} postingan blog</p>
                                 </div>
-                                <Button size="sm" onClick={handleCreateNew} className="h-8 px-3 rounded-lg gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs shrink-0 cursor-pointer">
+                                <Button size="sm" onClick={handleCreateNew} className="h-8 px-3 rounded-lg gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs shadow-xs shrink-0 cursor-pointer">
                                     <Plus className="w-3.5 h-3.5" />
                                     <span>Tulis Baru</span>
                                 </Button>
@@ -382,7 +403,7 @@ export default function ArtikelPage() {
                             <div className="relative">
                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
                                 <Input
-                                    placeholder="Cari artikel..."
+                                    placeholder="Cari judul atau kategori..."
                                     className="pl-9 h-9 rounded-lg border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-xs font-medium"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -399,13 +420,42 @@ export default function ArtikelPage() {
                                     </Button>
                                 )}
                             </div>
+
+                            {/* Category Filter Pills */}
+                            {availableCategories.length > 0 && (
+                                <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-0.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedCategoryFilter('all')}
+                                        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap transition-colors border ${selectedCategoryFilter === 'all'
+                                            ? 'bg-foreground text-background border-foreground'
+                                            : 'bg-background text-muted-foreground border-border hover:text-foreground'
+                                            }`}
+                                    >
+                                        Semua
+                                    </button>
+                                    {availableCategories.map((cat) => (
+                                        <button
+                                            key={cat}
+                                            type="button"
+                                            onClick={() => setSelectedCategoryFilter(cat)}
+                                            className={`px-2.5 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap transition-colors border ${selectedCategoryFilter === cat
+                                                ? 'bg-foreground text-background border-foreground'
+                                                : 'bg-background text-muted-foreground border-border hover:text-foreground'
+                                                }`}
+                                        >
+                                            {cat}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         <ScrollArea className="flex-1 min-h-0 bg-neutral-50/50 dark:bg-card/30">
                             <div className="p-3 space-y-2">
                                 {isLoadingList ? (
                                     <div className="flex justify-center p-8">
-                                        <Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
+                                        <Loader2 className="w-6 h-6 animate-spin text-foreground" />
                                     </div>
                                 ) : filteredArticles.map((article, i) => (
                                     <motion.div
@@ -413,14 +463,17 @@ export default function ArtikelPage() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: i * 0.04, duration: 0.3 }}
-                                        className={`group relative cursor-pointer transition-all rounded-xl p-3 border ${formData.id === article.id ? 'bg-indigo-50/50 dark:bg-indigo-950/30 border-indigo-500 ring-1 ring-indigo-500/20 shadow-xs' : 'bg-white dark:bg-card border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-300'}`}
+                                        className={`group relative cursor-pointer transition-all rounded-xl p-3 border ${formData.id === article.id ? 'bg-neutral-100/80 dark:bg-neutral-800/60 border-foreground shadow-xs' : 'bg-white dark:bg-card border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-300'}`}
                                         onClick={() => handleSelectArticle(article)}
                                     >
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                                                <div className="flex items-center gap-1.5">
-                                                    <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider ${article.status === 'published' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300' : 'bg-neutral-100 text-neutral-500 border border-neutral-200'}`}>
+                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${article.status === 'published' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-500 border border-neutral-200'}`}>
                                                         {article.status}
+                                                    </span>
+                                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-medium bg-neutral-100 dark:bg-neutral-800 text-foreground border border-border/60 truncate max-w-[120px]">
+                                                        {article.kategori?.trim() || 'Umum'}
                                                     </span>
                                                     <span className="text-[10px] text-muted-foreground font-mono">
                                                         {article.created_at ? new Date(article.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : 'Baru'}
@@ -456,8 +509,8 @@ export default function ArtikelPage() {
                                                     >
                                                         {copiedId === article.id ? (
                                                             <>
-                                                                <Check className="h-4 w-4 mr-2 text-emerald-500" />
-                                                                <span className="text-emerald-500 font-bold">Link Tersalin!</span>
+                                                                <Check className="h-4 w-4 mr-2 text-emerald-600" />
+                                                                <span className="text-emerald-600 font-bold">Link Tersalin!</span>
                                                             </>
                                                         ) : (
                                                             <>
@@ -497,7 +550,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "whatsapp");
                                                                     }}
                                                                 >
-                                                                    <FaWhatsapp className="h-4 w-4 text-emerald-500" />
+                                                                    <FaWhatsapp className="h-4 w-4 text-foreground" />
                                                                     WhatsApp
                                                                 </DropdownMenuItem>
                                                                 <DropdownMenuItem
@@ -507,7 +560,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "facebook");
                                                                     }}
                                                                 >
-                                                                    <FaFacebookF className="h-4 w-4 text-blue-600" />
+                                                                    <FaFacebookF className="h-4 w-4 text-foreground" />
                                                                     Facebook
                                                                 </DropdownMenuItem>
                                                                 <DropdownMenuItem
@@ -527,7 +580,7 @@ export default function ArtikelPage() {
                                                                         openSocialShare(article, "telegram");
                                                                     }}
                                                                 >
-                                                                    <FaTelegramPlane className="h-4 w-4 text-sky-500" />
+                                                                    <FaTelegramPlane className="h-4 w-4 text-foreground" />
                                                                     Telegram
                                                                 </DropdownMenuItem>
                                                             </DropdownMenuSubContent>
@@ -582,7 +635,10 @@ export default function ArtikelPage() {
                                     </div>
                                 </div>
                                 <div className="flex flex-wrap gap-2 w-full md:w-auto items-center">
-                                    <AiArtikelGenerator onGenerated={handleAiGenerated} />
+                                    <AiArtikelGenerator
+                                        onGenerated={handleAiGenerated}
+                                        existingCategories={dynamicCategories}
+                                    />
                                     <Button
                                         variant="outline"
                                         onClick={() => handleSave(false)}
@@ -602,7 +658,7 @@ export default function ArtikelPage() {
                                     <Button
                                         onClick={() => handleSave(true)}
                                         disabled={isSaving || !formData.title.trim()}
-                                        className="gap-1.5 h-9 rounded-lg font-semibold text-xs bg-indigo-600 hover:bg-indigo-700 text-white flex-1 md:flex-none px-4 shadow-xs cursor-pointer"
+                                        className="gap-1.5 h-9 rounded-lg font-semibold text-xs bg-primary hover:bg-primary/90 text-primary-foreground flex-1 md:flex-none px-4 shadow-xs cursor-pointer"
                                     >
                                         <Send className="w-3.5 h-3.5" />
                                         {formData.status === 'published' ? 'Update' : 'Publish'}
@@ -782,6 +838,36 @@ export default function ArtikelPage() {
                                                             >
                                                                 <X className="h-4 w-4" />
                                                             </Button>
+                                                        </div>
+                                                    )}
+                                                </div>
+
+                                                <div className="space-y-2">
+                                                    <Label className="text-xs font-semibold">Kategori</Label>
+                                                    <Input
+                                                        value={formData.kategori || ''}
+                                                        onChange={(e) => setFormData(prev => ({ ...prev, kategori: e.target.value }))}
+                                                        placeholder="Ketik atau pilih kategori yang sudah ada..."
+                                                        className="h-10 rounded-lg border-border/60"
+                                                    />
+                                                    {dynamicCategories.length > 0 && (
+                                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                                            {dynamicCategories.map((kat) => {
+                                                                const isSelected = (formData.kategori || '').trim() === kat;
+                                                                return (
+                                                                    <button
+                                                                        key={kat}
+                                                                        type="button"
+                                                                        onClick={() => setFormData(prev => ({ ...prev, kategori: kat }))}
+                                                                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border ${isSelected
+                                                                            ? 'bg-foreground text-background border-foreground'
+                                                                            : 'bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/40'
+                                                                            }`}
+                                                                    >
+                                                                        {kat}
+                                                                    </button>
+                                                                );
+                                                            })}
                                                         </div>
                                                     )}
                                                 </div>

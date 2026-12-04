@@ -1,9 +1,7 @@
 "use client"
-import { Zap, ShieldCheck, BatteryCharging, Heart, ArrowRight } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { MessageCircle, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
+import { formatAmpere, formatGaransi } from "@/lib/utils";
 
 type Specification = {
     kapasitas: string;
@@ -25,182 +23,97 @@ interface ProductCardProps {
         garansi?: string;
         gambar?: string;
         kondisi: string;
-        specifications: Specification[]
+        specifications: Specification[];
         applications?: { nama_mobil: string }[];
     };
     onAddToCart?: (productId: string) => void;
 }
 
-export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
-    const [isFavorite, setIsFavorite] = useState(false);
-
-    useEffect(() => {
-        const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-        setIsFavorite(favorites.includes(product.id));
-    }, [product.id]);
-
-    const toggleFavorite = () => {
-        const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-
-        if (isFavorite) {
-            const updatedFavorites = favorites.filter((id: string) => id !== product.id);
-            localStorage.setItem('favorites', JSON.stringify(updatedFavorites));
-            setIsFavorite(false);
-        } else {
-            const updatedFavorites = [...favorites, product.id];
-            localStorage.setItem('favorites', JSON.stringify(updatedFavorites));
-            setIsFavorite(true);
-        }
-    };
-
-    const formatPrice = (price: number) => {
-        return new Intl.NumberFormat('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            minimumFractionDigits: 0
-        }).format(price);
-    };
-
+export default function ProductCard({ product }: ProductCardProps) {
     const handleWhatsApp = () => {
-        const message = `Halo Siswanto Aki, saya mau tanya stok & harga tukar tambah untuk:\n${product.nama}\nEstimasi Harga: ${formatPrice(product.harga_tukar || product.harga_jual)}`;
+        const message = `Halo Siswanto Aki, saya mau cek harga tukar tambah & stok untuk:\n${product.nama}`;
         const whatsappNumber = "6281354007400";
         const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
         window.open(url, '_blank');
     };
 
-    return (
-        <div className="group border border-border/60 rounded-xl lg:rounded-2xl overflow-hidden hover:border-border transition-all duration-300 bg-card relative flex flex-col h-full">
+    const ampere = formatAmpere(product.specifications[0]?.kapasitas);
+    const garansi = formatGaransi(product.garansi);
+    const compatibility =
+        product.applications && product.applications.length > 0
+            ? product.applications.map((app) => app.nama_mobil).join(", ")
+            : null;
 
-            <Link href={`/katalog/product/${product.slug}`} className="absolute inset-0 z-20">
+    return (
+        <div className="group relative bg-background rounded-2xl border border-border/80 hover:border-foreground/30 transition-colors duration-200 overflow-hidden flex flex-col h-full">
+            <Link href={`/katalog/product/${product.slug}`} className="absolute inset-0 z-10">
                 <span className="sr-only">Lihat detail {product.nama}</span>
             </Link>
 
-            <div className="relative shrink-0 overflow-hidden bg-linear-to-br from-primary/5 via-background to-muted/5 h-44 border-b border-border/50 p-4 flex items-center justify-center">
-                {/* Decorative indigo glow */}
-                <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-primary/2 rounded-full blur-2xl pointer-events-none" />
-
-                {/* Mobile Ampere Badge Overlay */}
-                {product.specifications[0]?.kapasitas && product.specifications[0].kapasitas !== '-' && (
-                    <div className="absolute top-3 left-3 z-10 md:hidden flex items-center h-8">
-                        <div className="bg-primary/10 backdrop-blur-md text-primary border border-primary/20 text-[9px] font-bold px-2 py-0.5 rounded-md shadow-none flex items-center gap-1">
-                            <Zap className="size-2.5" />
-                            {product.specifications[0].kapasitas}
-                        </div>
-                    </div>
+            {/* Studio Backdrop Image Stage */}
+            <div
+                className="relative h-48 lg:h-52 bg-cover bg-center p-6 flex items-center justify-center overflow-hidden"
+                style={{ backgroundImage: "url('/product-studio-bg.svg')" }}
+            >
+                {product.merek && (
+                    <span className="absolute top-3 right-3 z-20 rounded-full bg-background/90 backdrop-blur-sm border border-border/60 px-2.5 py-0.5 text-[11px] font-medium text-foreground">
+                        {product.merek}
+                    </span>
                 )}
-
                 <img
                     src={product.gambar}
                     alt={product.nama}
-                    className="w-full h-full object-contain group-hover:scale-110 group-hover:-rotate-2 transition-transform duration-500 relative z-10 drop-shadow-xl"
+                    className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
-                <Button
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        toggleFavorite();
-                    }}
-                    variant="ghost"
-                    size="icon"
-                    className="absolute top-3 right-3 h-8 w-8 rounded-full bg-background/50 backdrop-blur-sm border border-border/50 transition-all z-30 hover:bg-background/80"
-                    aria-label={isFavorite ? "Hapus dari favorit" : "Tambah ke favorit"}
-                >
-                    <Heart
-                        className={`size-4 transition-colors ${isFavorite
-                            ? 'fill-red-500 text-red-500'
-                            : 'text-muted-foreground hover:text-red-400'
-                            }`}
-                    />
-                </Button>
             </div>
 
-            <div className="p-3 flex flex-col flex-1 relative z-10">
-                <div className="space-y-2 flex-1">
-                    <h3 className="text-base font-bold line-clamp-1 leading-tight" title={product.nama}>
-                        <Link href={`/katalog/product/${product.slug}`} className="hover:text-primary transition-colors relative z-30">
-                            {product.nama}
-                        </Link>
+            {/* Card Body */}
+            <div className="p-4 lg:p-5 flex flex-col flex-1 relative z-20 pointer-events-none">
+                <div className="flex-1">
+                    <h3
+                        className="text-base lg:text-[17px] font-bold text-foreground line-clamp-1 leading-snug"
+                        title={product.nama}
+                    >
+                        {product.nama}
                     </h3>
 
-
-                    <div className="hidden md:flex gap-3 text-xs text-muted-foreground pointer-events-auto">
-                        {product.specifications[0]?.kapasitas && product.specifications[0].kapasitas !== '-' && (
-                            <div className="flex items-center gap-1">
-                                <Zap className="size-3" />
-                                <span>{product.specifications[0].kapasitas}</span>
-                            </div>
-                        )}
-                        {product.garansi && product.garansi !== '-' && (
-                            <div className="flex items-center gap-1">
-                                <ShieldCheck className="size-3" />
-                                <span>{product.garansi}</span>
-                            </div>
-                        )}
-                        <div className="flex items-center gap-1">
-                            <BatteryCharging className="size-3" />
-                            <span className="capitalize">{product.tipe}</span>
+                    {(ampere || garansi) && (
+                        <div className="flex items-center gap-3 text-xs font-normal text-muted-foreground mt-1.5">
+                            {ampere && (
+                                <span className="inline-flex items-center gap-1 tabular-nums">
+                                    <Zap className="size-3.5 text-muted-foreground shrink-0" />
+                                    {ampere}
+                                </span>
+                            )}
+                            {garansi && (
+                                <span className="inline-flex items-center gap-1">
+                                    <ShieldCheck className="size-3.5 text-muted-foreground shrink-0" />
+                                    {garansi}
+                                </span>
+                            )}
                         </div>
-                    </div>
+                    )}
 
-
-                    {product.applications && product.applications.length > 0 ? (
-                        <div className="hidden md:block pointer-events-auto">
-                            <p className="text-xs text-muted-foreground line-clamp-1">
-                                {product.applications.map(app => app.nama_mobil).join(", ")}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="hidden md:block h-4" />
+                    {compatibility && (
+                        <p className="text-xs font-normal text-muted-foreground/80 line-clamp-1 mt-1.5" title={compatibility}>
+                            {compatibility}
+                        </p>
                     )}
                 </div>
 
-
-                <div className="pt-2 mt-auto space-y-2 pointer-events-auto">
-                    <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-0.5 md:gap-0">
-                        <div>
-                            {product.harga_tukar && product.harga_tukar < product.harga_jual && (
-                                <p className="text-[10px] md:text-xs text-muted-foreground line-through">
-                                    {formatPrice(product.harga_jual)}
-                                </p>
-                            )}
-                            <p className="text-base md:text-lg font-bold text-foreground leading-tight">
-                                {formatPrice(product.harga_tukar || product.harga_jual)}
-                            </p>
-                        </div>
-                        <span className="text-[10px] md:text-xs text-muted-foreground italic">
-                            *Harga Tukar Tambah
-                        </span>
-                    </div>
-
-
-                    <div className="flex gap-2 relative z-30">
-                        <Button
-                            asChild
-                            size="sm"
-                            variant="outline"
-                            className="h-9 cursor-pointer rounded-full border-border/50 bg-background/50 backdrop-blur hover:bg-muted shadow-none"
-                        >
-                            <Link href={`/katalog/product/${product.slug}`}>
-                                <ArrowRight className="w-4 h-4 md:mr-1" />
-                                <span className="hidden md:block">Detail</span>
-                            </Link>
-                        </Button>
-                        <Button
-                            size="sm"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                e.preventDefault();
-                                handleWhatsApp();
-                            }}
-                            className="flex-1 h-9 cursor-pointer rounded-full bg-green-600 hover:bg-green-700 text-white hover:scale-105 transition-all duration-300 shadow-green-600/20 border-none"
-                        >
-                            <FaWhatsapp className="w-4 h-4 mr-1.5 shrink-0" />
-                            <span className="hidden md:block font-bold">Tanya Stok WA</span>
-                            <span className="block md:hidden font-bold">Tanya WA</span>
-                        </Button>
-
-                    </div>
+                <div className="mt-4 pt-3.5 border-t border-border/70">
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            e.preventDefault();
+                            handleWhatsApp();
+                        }}
+                        className="pointer-events-auto relative z-30 w-full h-10 rounded-lg border border-border bg-background hover:bg-neutral-950 hover:text-white hover:border-neutral-950 text-foreground text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
+                    >
+                        <MessageCircle className="size-3.5 shrink-0" />
+                        Cek Harga &amp; Stok via WhatsApp
+                    </button>
                 </div>
             </div>
         </div>

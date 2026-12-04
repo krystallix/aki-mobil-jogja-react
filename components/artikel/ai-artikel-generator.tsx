@@ -23,9 +23,13 @@ import type { ArticleData } from "@/lib/supabase/queries"
 
 interface AiArtikelGeneratorProps {
   onGenerated: (data: Partial<ArticleData>) => void
+  existingCategories?: string[]
 }
 
-export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorProps) {
+export default function AiArtikelGenerator({
+  onGenerated,
+  existingCategories = [],
+}: AiArtikelGeneratorProps) {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<"keyword" | "titles" | "generating">("keyword")
 
@@ -88,7 +92,11 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
       const res = await fetch("/api/ai-artikel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "generate-article", title: selectedTitle }),
+        body: JSON.stringify({
+          action: "generate-article",
+          title: selectedTitle,
+          existingCategories,
+        }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || "Gagal generate artikel")
@@ -96,6 +104,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
       onGenerated({
         title: selectedTitle,
         slug: data.slug,
+        kategori: data.kategori,
         tags: data.tags,
         excerpt: data.excerpt,
         content: data.content,
@@ -117,7 +126,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
     <>
       <Button
         onClick={() => setOpen(true)}
-        className="gap-1.5 h-10 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs transition-all"
+        className="gap-1.5 h-10 px-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs transition-all"
       >
         <Sparkles className="w-3.5 h-3.5" />
         AI Generate
@@ -129,8 +138,8 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
           {/* Header */}
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/40">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-violet-100 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4.5 h-4.5 text-violet-600" />
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <Sparkles className="w-4.5 h-4.5 text-primary" />
               </div>
               <div>
                 <DialogTitle className="text-lg font-extrabold tracking-tight">
@@ -156,16 +165,16 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                   <div key={s.key} className="flex items-center gap-2">
                     <div
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black border transition-all duration-300 ${isDone
-                          ? "bg-violet-600 border-violet-600 text-white"
+                          ? "bg-primary border-primary text-primary-foreground"
                           : s.key === step
-                            ? "bg-violet-100 border-violet-400 text-violet-700"
+                            ? "bg-primary/10 border-primary/40 text-primary"
                             : "bg-muted border-border/50 text-muted-foreground"
                         }`}
                     >
                       {isDone ? <Check className="w-3 h-3" /> : i + 1}
                     </div>
                     <span
-                      className={`text-[11px] font-bold ${s.key === step ? "text-violet-700" : "text-muted-foreground"
+                      className={`text-[11px] font-bold ${s.key === step ? "text-primary" : "text-muted-foreground"
                         }`}
                     >
                       {s.label}
@@ -199,8 +208,8 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                   />
                 </div>
 
-                <div className="rounded-xl bg-violet-50/70 border border-violet-200/60 p-3 space-y-1.5">
-                  <p className="text-[11px] font-extrabold text-violet-700 uppercase tracking-wider">
+                <div className="rounded-xl bg-primary/5 border border-primary/20 p-3 space-y-1.5">
+                  <p className="text-[11px] font-extrabold text-primary uppercase tracking-wider">
                     💡 Saran Topik
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -215,7 +224,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                       <button
                         key={s}
                         onClick={() => setKeyword(s)}
-                        className="text-[11px] px-2.5 py-1 rounded-lg bg-white border border-violet-200 text-violet-700 font-semibold hover:bg-violet-100 transition-colors"
+                        className="text-[11px] px-2.5 py-1 rounded-lg bg-background border border-primary/20 text-primary font-semibold hover:bg-primary/10 transition-colors"
                       >
                         {s}
                       </button>
@@ -259,14 +268,14 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                         key={i}
                         onClick={() => setSelectedTitle(title)}
                         className={`w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 text-sm leading-snug ${selectedTitle === title
-                            ? "border-violet-500 bg-violet-50 text-violet-900 font-bold shadow-sm"
-                            : "border-border/60 bg-background hover:border-violet-300 hover:bg-violet-50/30 text-foreground font-medium"
+                            ? "border-primary bg-primary/10 text-foreground font-bold shadow-sm"
+                            : "border-border/60 bg-background hover:border-primary/40 hover:bg-primary/5 text-foreground font-medium"
                           }`}
                       >
                         <div className="flex items-start gap-2">
                           <div
                             className={`w-4 h-4 rounded-full border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${selectedTitle === title
-                                ? "border-violet-500 bg-violet-500"
+                                ? "border-primary bg-primary"
                                 : "border-border"
                               }`}
                           >
@@ -286,8 +295,8 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
             {/* ── Step: Generating ─────────────────────────────────────────── */}
             {step === "generating" && isGeneratingArticle && (
               <div className="flex flex-col items-center justify-center py-8 gap-4 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center">
-                  <Sparkles className="w-7 h-7 text-violet-600 animate-pulse" />
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
+                  <Sparkles className="w-7 h-7 text-primary animate-pulse" />
                 </div>
                 <div>
                   <p className="font-extrabold text-base">AI sedang menulis artikel...</p>
@@ -317,7 +326,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                 <Button
                   onClick={handleSuggestTitles}
                   disabled={isLoadingTitles || !keyword.trim()}
-                  className="h-10 rounded-xl font-bold bg-violet-600 hover:bg-violet-700 text-white gap-2"
+                  className="h-10 rounded-xl font-bold bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
                 >
                   {isLoadingTitles ? (
                     <>
@@ -345,7 +354,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
                 <Button
                   onClick={handleGenerateArticle}
                   disabled={!selectedTitle || isGeneratingArticle}
-                  className="h-10 rounded-xl font-bold bg-violet-600 hover:bg-violet-700 text-white gap-2"
+                  className="h-10 rounded-xl font-bold bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   Generate Artikel

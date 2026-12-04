@@ -72,13 +72,17 @@ export const fetchCapacities = async () => {
         .map((amp) => ({ id: String(amp), name: String(amp) }))
 }
 
+// Kolom publik produk (tanpa harga_modal agar aman dari akses anon)
+export const PUBLIC_PRODUCT_COLUMNS =
+    "id, slug, nama, kategori, merek, tipe, harga_tukar, harga_jual, stok, garansi, gambar, kondisi, created_at, updated_at"
+
 export const fetchAllProducts = async () => {
     const supabase = createClient()
     const { data, error } = await supabase
         .from("products")
         .select(
             `
-            *,
+            ${PUBLIC_PRODUCT_COLUMNS},
             specifications (
                 kapasitas,
                 voltase,
@@ -110,8 +114,8 @@ export const fetchAllProducts = async () => {
     }))
 }
 
-export const fetchAllProductsNoStore = async () => {
-    const supabase = createNoStoreClient()
+export const fetchAllProductsNoStore = async (client?: SupabaseClient) => {
+    const supabase = client || createNoStoreClient()
     const { data, error } = await supabase
         .from("products")
         .select(
@@ -153,7 +157,7 @@ export const fetchProducts = async (filters: ProductFilters) => {
 
     let query = supabase.from("products").select(
         `
-            *,
+            ${PUBLIC_PRODUCT_COLUMNS},
             specifications (
                 kapasitas,
                 voltase,
@@ -215,7 +219,7 @@ export const fetchProductBySlug = async (slug: string) => {
         .from("products")
         .select(
             `
-            *,
+            ${PUBLIC_PRODUCT_COLUMNS},
             specifications (
                 kapasitas,
                 voltase,
