@@ -1,12 +1,14 @@
 import DashboardLayout from "@/components/layouts/dashboard-layout"
 import { fetchAllProductsNoStore } from "@/lib/supabase/queries"
+import { createClient } from "@/lib/supabase/server"
 import { ProductCardGrid } from "@/components/katalog/product-card-grid"
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export default async function KatalogPage() {
-    const batteries = await fetchAllProductsNoStore()
+    const supabase = await createClient()
+    const batteries = await fetchAllProductsNoStore(supabase)
 
     return (
         <DashboardLayout>

@@ -41,13 +41,13 @@ export function NavMain({
                   href={item.url}
                   className={`flex items-center gap-2.5 h-9 px-2.5 rounded-lg text-[13px] transition-colors bg-transparent ${
                     isActive
-                      ? "text-indigo-600 dark:text-indigo-400 font-semibold"
-                      : "text-neutral-500 dark:text-neutral-400 font-medium hover:text-indigo-600/70 dark:hover:text-indigo-400/70"
+                      ? "text-foreground font-semibold"
+                      : "text-neutral-500 dark:text-neutral-400 font-medium hover:text-foreground"
                   }`}
                 >
                   <span className={`[&>svg]:w-4 [&>svg]:h-4 shrink-0 transition-colors ${
                     isActive
-                      ? "text-indigo-600 dark:text-indigo-400"
+                      ? "text-foreground"
                       : "text-neutral-400 group-hover:text-inherit"
                   }`}>
                     {item.icon}

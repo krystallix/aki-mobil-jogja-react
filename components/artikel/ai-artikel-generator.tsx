@@ -23,9 +23,13 @@ import type { ArticleData } from "@/lib/supabase/queries"
 
 interface AiArtikelGeneratorProps {
   onGenerated: (data: Partial<ArticleData>) => void
+  existingCategories?: string[]
 }
 
-export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorProps) {
+export default function AiArtikelGenerator({
+  onGenerated,
+  existingCategories = [],
+}: AiArtikelGeneratorProps) {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<"keyword" | "titles" | "generating">("keyword")
 
@@ -88,7 +92,11 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
       const res = await fetch("/api/ai-artikel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "generate-article", title: selectedTitle }),
+        body: JSON.stringify({
+          action: "generate-article",
+          title: selectedTitle,
+          existingCategories,
+        }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || "Gagal generate artikel")
@@ -96,6 +104,7 @@ export default function AiArtikelGenerator({ onGenerated }: AiArtikelGeneratorPr
       onGenerated({
         title: selectedTitle,
         slug: data.slug,
+        kategori: data.kategori,
         tags: data.tags,
         excerpt: data.excerpt,
         content: data.content,

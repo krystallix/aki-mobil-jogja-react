@@ -124,7 +124,7 @@ export function SiteHeader({ searchPlaceholder = "Search transactions, catalog, 
             type="button"
             variant="ghost"
             onClick={() => setOpenCommand(true)}
-            className="relative w-full max-w-md h-8.5 pl-9 pr-9 rounded-lg bg-neutral-100/70 dark:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-100/80 focus:border-indigo-500 justify-start transition-all cursor-pointer flex items-center font-normal"
+            className="relative w-full max-w-md h-8.5 pl-9 pr-9 rounded-lg bg-neutral-100/70 dark:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-100/80 focus:border-foreground justify-start transition-all cursor-pointer flex items-center font-normal"
           >
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400 pointer-events-none" />
             <span className="text-xs text-neutral-400 truncate select-none">
@@ -144,9 +144,9 @@ export function SiteHeader({ searchPlaceholder = "Search transactions, catalog, 
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                className="h-8 w-8 rounded-full p-0 hover:ring-2 hover:ring-indigo-500/20 transition-all outline-none cursor-pointer"
+                className="h-8 w-8 rounded-full p-0 hover:ring-2 hover:ring-foreground/20 transition-all outline-none cursor-pointer"
               >
-                <div className="h-8 w-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-2xs select-none">
+                <div className="h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center shadow-2xs select-none">
                   {initials}
                 </div>
               </Button>

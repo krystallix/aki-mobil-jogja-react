@@ -3,6 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import { Battery } from "@/types/battery"
+import { formatAmpere, formatGaransi, formatVoltage } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -353,12 +354,14 @@ export function ProductCardGrid({ data }: ProductCardGridProps) {
                                     }}
                                     className="group"
                                 >
-                                    {/* Outer bezel */}
-                                    <div className="p-1 rounded-[1.25rem] border border-border/60 bg-background transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:border-primary/30 group-hover:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)]">
-                                        {/* Inner core */}
-                                        <div className="bg-background rounded-[calc(1.25rem-4px)] overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] flex flex-col h-full">
+                                    {/* Clean Monochrome Card */}
+                                    <div className="rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-card overflow-hidden transition-all duration-200 group-hover:border-foreground/30 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col h-full">
+                                        <div className="flex flex-col h-full">
                                             {/* Image */}
-                                            <div className="relative h-32 bg-muted/40 overflow-hidden group-hover:bg-muted/70 transition-colors duration-500">
+                                            <div
+                                                className="relative h-36 bg-cover bg-center overflow-hidden"
+                                                style={{ backgroundImage: "url('/product-studio-bg.svg')" }}
+                                            >
                                                 {battery.gambar ? (
                                                     <Image
                                                         src={battery.gambar}
@@ -396,9 +399,19 @@ export function ProductCardGrid({ data }: ProductCardGridProps) {
                                                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${getKategoriStyle(battery.kategori)}`}>
                                                         {battery.kategori}
                                                     </span>
-                                                    {spec?.kapasitas && (
-                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold border border-border/60 bg-muted/50 text-muted-foreground">
-                                                            {spec.kapasitas}
+                                                    {formatAmpere(spec?.kapasitas) && (
+                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold border border-border/60 bg-muted/50 text-muted-foreground tabular-nums">
+                                                            {formatAmpere(spec?.kapasitas)}
+                                                        </span>
+                                                    )}
+                                                    {formatVoltage(spec?.voltase) && (
+                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold border border-border/60 bg-muted/50 text-muted-foreground tabular-nums">
+                                                            {formatVoltage(spec?.voltase)}
+                                                        </span>
+                                                    )}
+                                                    {formatGaransi(battery.garansi) && (
+                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold border border-border/60 bg-muted/50 text-muted-foreground tabular-nums">
+                                                            {formatGaransi(battery.garansi)}
                                                         </span>
                                                     )}
                                                 </div>

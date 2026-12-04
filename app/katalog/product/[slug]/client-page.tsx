@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { formatAmpere, formatGaransi, formatVoltage } from "@/lib/utils";
 import HomeLayout from "@/components/layouts/home-layout";
 import { FaWhatsapp } from "react-icons/fa";
 import ProductCard from "@/components/sections/catalog/product-card";
@@ -242,11 +243,11 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="bg-card border border-border/50 rounded-2xl p-4 shadow-sm hover:border-primary/30 transition-colors group/spec">
                                         <p className="text-xs text-muted-foreground font-medium mb-1">Kapasitas</p>
-                                        <p className="font-bold text-lg text-foreground group-hover/spec:text-primary transition-colors">{product.specifications[0]?.kapasitas || '-'}</p>
+                                        <p className="font-bold text-lg text-foreground tabular-nums group-hover/spec:text-primary transition-colors">{formatAmpere(product.specifications[0]?.kapasitas) || '-'}</p>
                                     </div>
                                     <div className="bg-card border border-border/50 rounded-2xl p-4 shadow-sm hover:border-primary/30 transition-colors group/spec">
                                         <p className="text-xs text-muted-foreground font-medium mb-1">Voltase</p>
-                                        <p className="font-bold text-lg text-foreground group-hover/spec:text-primary transition-colors">{product.specifications[0]?.voltase || '-'}</p>
+                                        <p className="font-bold text-lg text-foreground tabular-nums group-hover/spec:text-primary transition-colors">{formatVoltage(product.specifications[0]?.voltase) || '-'}</p>
                                     </div>
                                     <div className="bg-card border border-border/50 rounded-2xl p-4 shadow-sm hover:border-primary/30 transition-colors group/spec">
                                         <p className="text-xs text-muted-foreground font-medium mb-1">Tipe Baterai</p>
@@ -254,7 +255,7 @@ export default function ProductDetailPage({ initialProduct, relatedProducts: ini
                                     </div>
                                     <div className="bg-card border border-border/50 rounded-2xl p-4 shadow-sm hover:border-primary/30 transition-colors group/spec">
                                         <p className="text-xs text-muted-foreground font-medium mb-1">Garansi</p>
-                                        <p className="font-bold text-lg text-foreground group-hover/spec:text-primary transition-colors">{product.garansi || '-'}</p>
+                                        <p className="font-bold text-lg text-foreground tabular-nums group-hover/spec:text-primary transition-colors">{formatGaransi(product.garansi) || '-'}</p>
                                     </div>
                                 </div>
                             </div>

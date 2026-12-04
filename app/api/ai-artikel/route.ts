@@ -7,7 +7,7 @@ import {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { action, keyword, title } = body
+    const { action, keyword, title, existingCategories } = body
 
     if (action === "suggest-titles") {
       if (!keyword || typeof keyword !== "string") {
@@ -29,7 +29,14 @@ export async function POST(req: NextRequest) {
         )
       }
 
-      const result = await generateFullArticle({ title: title.trim() })
+      const categories = Array.isArray(existingCategories)
+        ? existingCategories.filter((c): c is string => typeof c === "string" && c.trim().length > 0)
+        : []
+
+      const result = await generateFullArticle({
+        title: title.trim(),
+        existingCategories: categories,
+      })
       return NextResponse.json(result)
     }
 

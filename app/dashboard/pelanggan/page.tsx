@@ -238,7 +238,7 @@ export default function PelangganPage() {
                                     <h2 className="text-base font-bold tracking-tight text-foreground">Customers</h2>
                                     <p className="text-[11px] text-muted-foreground">{customers.length} contacts listed</p>
                                 </div>
-                                <Button size="sm" onClick={handleCreateNew} className="h-8 px-3 rounded-lg gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs shrink-0 cursor-pointer">
+                                <Button size="sm" onClick={handleCreateNew} className="h-8 px-3 rounded-lg gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs shadow-xs shrink-0 cursor-pointer">
                                     <Plus className="w-3.5 h-3.5" />
                                     <span>New</span>
                                 </Button>
@@ -270,7 +270,7 @@ export default function PelangganPage() {
                             <div className="p-2.5 flex flex-col gap-1.5">
                                 {isLoading ? (
                                     <div className="flex justify-center p-8">
-                                        <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+                                        <Loader2 className="w-5 h-5 animate-spin text-foreground" />
                                     </div>
                                 ) : filteredCustomers.map((customer, i) => (
                                     <motion.div
@@ -278,12 +278,12 @@ export default function PelangganPage() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: i * 0.02, duration: 0.2 }}
-                                        className={`group relative cursor-pointer transition-all rounded-lg p-2.5 border ${formData.id === customer.id ? 'bg-indigo-50/50 dark:bg-indigo-950/30 border-indigo-500 ring-1 ring-indigo-500/20 shadow-2xs' : 'bg-white dark:bg-card border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-300'}`}
+                                        className={`group relative cursor-pointer transition-all rounded-lg p-2.5 border ${formData.id === customer.id ? 'bg-neutral-100/80 dark:bg-neutral-800/60 border-foreground shadow-2xs' : 'bg-white dark:bg-card border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-300'}`}
                                         onClick={() => handleSelectCustomer(customer)}
                                     >
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="flex-1 min-w-0 flex flex-col gap-1">
-                                                <p className={`text-xs font-semibold leading-tight truncate ${formData.id === customer.id ? 'text-indigo-600 dark:text-indigo-400' : 'text-neutral-900 dark:text-neutral-100'}`}>
+                                                <p className={`text-xs font-semibold leading-tight truncate ${formData.id === customer.id ? 'text-foreground' : 'text-neutral-900 dark:text-neutral-100'}`}>
                                                     {customer.nama}
                                                 </p>
 
@@ -364,7 +364,7 @@ export default function PelangganPage() {
                                     <Button
                                         onClick={handleSave}
                                         disabled={isSaving || !formData.nama.trim()}
-                                        className="gap-2 h-9 rounded-lg font-semibold text-xs bg-indigo-600 hover:bg-indigo-700 text-white flex-1 md:flex-none px-5 shadow-xs transition-all cursor-pointer"
+                                        className="gap-2 h-9 rounded-lg font-semibold text-xs bg-primary hover:bg-primary/90 text-primary-foreground flex-1 md:flex-none px-5 shadow-xs transition-all cursor-pointer"
                                     >
                                         {isSaving ? (
                                             <>
@@ -392,7 +392,7 @@ export default function PelangganPage() {
                                         <Card className="h-full rounded-2xl border border-neutral-200/80 dark:border-border/60 bg-white dark:bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col">
                                             <CardHeader className="pb-3 border-b border-neutral-200/60 dark:border-border/40 bg-white dark:bg-card px-5">
                                                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-2">
-                                                    <span className="w-1.5 h-4 rounded-full bg-indigo-600" />
+                                                    <span className="w-1.5 h-4 rounded-full bg-foreground" />
                                                     Basic Information
                                                 </CardTitle>
                                             </CardHeader>
@@ -405,7 +405,7 @@ export default function PelangganPage() {
                                                         value={formData.nama}
                                                         onChange={(e) => setFormData(p => ({ ...p, nama: e.target.value }))}
                                                         placeholder="E.g. Budi Santoso"
-                                                        className="text-sm font-semibold h-10 rounded-lg border-neutral-200 bg-neutral-50 dark:bg-neutral-900 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-500"
+                                                        className="text-sm font-semibold h-10 rounded-lg border-neutral-200 bg-neutral-50 dark:bg-neutral-900 focus-visible:ring-foreground/15 focus-visible:border-foreground"
                                                     />
                                                 </div>
 
@@ -462,7 +462,7 @@ export default function PelangganPage() {
                                             <Card className="h-full rounded-2xl border border-neutral-200/80 dark:border-border/60 bg-white dark:bg-card shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col">
                                                 <CardHeader className="pb-3 border-b border-neutral-200/60 dark:border-border/40 px-5">
                                                     <CardTitle className="text-xs font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-2">
-                                                        <span className="w-1.5 h-4 rounded-full bg-indigo-600" />
+                                                        <span className="w-1.5 h-4 rounded-full bg-foreground" />
                                                         History &amp; Statistics
                                                     </CardTitle>
                                                 </CardHeader>
@@ -473,7 +473,7 @@ export default function PelangganPage() {
                                                     </div>
                                                     <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/60 dark:border-neutral-800">
                                                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Total Purchase Value</span>
-                                                        <p className="text-xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1">{formatRupiah(formData.total_nilai_pembelian || 0)}</p>
+                                                        <p className="text-xl font-bold font-mono text-foreground mt-1 tabular-nums">{formatRupiah(formData.total_nilai_pembelian || 0)}</p>
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-3 pt-1">
                                                         <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/60 dark:border-neutral-800">

@@ -1,6 +1,7 @@
 "use client"
 import { MessageCircle, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
+import { formatAmpere, formatGaransi } from "@/lib/utils";
 
 type Specification = {
     kapasitas: string;
@@ -28,13 +29,6 @@ interface ProductCardProps {
     onAddToCart?: (productId: string) => void;
 }
 
-function formatAmpere(raw?: string | null): string | null {
-    if (!raw || raw.trim() === "-") return null;
-    const match = raw.match(/\d+(?:[.,]\d+)?/);
-    if (!match) return null;
-    return `${match[0]} Ah`;
-}
-
 export default function ProductCard({ product }: ProductCardProps) {
     const handleWhatsApp = () => {
         const message = `Halo Siswanto Aki, saya mau cek harga tukar tambah & stok untuk:\n${product.nama}`;
@@ -44,7 +38,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     };
 
     const ampere = formatAmpere(product.specifications[0]?.kapasitas);
-    const garansi = product.garansi && product.garansi !== '-' ? product.garansi : null;
+    const garansi = formatGaransi(product.garansi);
     const compatibility =
         product.applications && product.applications.length > 0
             ? product.applications.map((app) => app.nama_mobil).join(", ")

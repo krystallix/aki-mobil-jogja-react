@@ -300,7 +300,7 @@ export default function DashboardPage() {
             <DashboardLayout>
                 <div className="flex items-center justify-center h-[calc(100vh-4rem)]">
                     <div className="flex flex-col items-center gap-3">
-                        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                        <Loader2 className="w-8 h-8 animate-spin text-foreground" />
                         <p className="text-xs font-semibold text-neutral-500">Loading dashboard...</p>
                     </div>
                 </div>
@@ -326,7 +326,7 @@ export default function DashboardPage() {
                     <div>
                         <div className="flex items-center gap-2 text-xs text-neutral-400 font-medium mb-1">
                             <span className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300 font-semibold">
-                                <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                                <FileText className="w-3.5 h-3.5 text-foreground" />
                                 Revenue Desk
                             </span>
                         </div>
@@ -338,7 +338,7 @@ export default function DashboardPage() {
                     {/* Actions Toolbar */}
                     <div className="flex flex-wrap items-center gap-2.5">
                         <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-neutral-400 mr-1 font-medium">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                             Auto-refreshing every 2s
                         </span>
 
@@ -376,10 +376,10 @@ export default function DashboardPage() {
                             onClick={() => setCrmOpen(true)}
                             className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-white dark:bg-card border-neutral-200/90 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 shadow-2xs transition-all cursor-pointer"
                         >
-                            <MessageSquare className="w-3.5 h-3.5 text-indigo-600" />
+                            <MessageSquare className="w-3.5 h-3.5 text-foreground" />
                             <span>CRM</span>
                             {crmPendingCount > 0 && (
-                                <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold font-mono bg-indigo-600 text-white rounded-full min-w-4 h-4 leading-none">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold font-mono bg-red-600 text-white rounded-full min-w-4 h-4 leading-none">
                                     {crmPendingCount}
                                 </span>
                             )}
@@ -401,7 +401,7 @@ export default function DashboardPage() {
                         <Button
                             asChild
                             size="sm"
-                            className="h-9 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-[0_1px_3px_rgba(79,70,229,0.3)] transition-all cursor-pointer"
+                            className="h-9 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-xs transition-all cursor-pointer"
                         >
                             <a href="/dashboard/transaksi" className="inline-flex items-center gap-1.5">
                                 <Plus className="w-3.5 h-3.5" />
@@ -424,7 +424,7 @@ export default function DashboardPage() {
                         {/* 1. Net Revenue (Profit Bersih) */}
                         <div className="p-4 rounded-xl bg-white dark:bg-card border border-neutral-200/80 dark:border-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
                             <div className="flex items-center gap-2 text-neutral-400 text-xs font-medium mb-3">
-                                <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span className="w-5 h-5 rounded-md bg-muted flex items-center justify-center text-foreground">
                                     <Wallet className="w-3 h-3" />
                                 </span>
                                 <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">Net Revenue</span>
@@ -434,7 +434,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(stats.profitThisMonth)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {revGrowth !== null ? `${Math.abs(revGrowth).toFixed(1)}%` : '0%'}
                                     </span>
@@ -446,7 +446,7 @@ export default function DashboardPage() {
                         {/* 2. Gross Revenue (Total Pendapatan) */}
                         <div className="p-4 rounded-xl bg-white dark:bg-card border border-neutral-200/80 dark:border-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
                             <div className="flex items-center gap-2 text-neutral-400 text-xs font-medium mb-3">
-                                <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span className="w-5 h-5 rounded-md bg-muted flex items-center justify-center text-foreground">
                                     <DollarSign className="w-3 h-3" />
                                 </span>
                                 <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">Gross Revenue</span>
@@ -456,7 +456,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(stats.revenueThisMonth)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {stats.txPaid} orders
                                     </span>
@@ -511,7 +511,7 @@ export default function DashboardPage() {
                         {/* 5. Avg. Order Value */}
                         <div className="col-span-2 md:col-span-3 lg:col-span-1 p-4 rounded-xl bg-white dark:bg-card border border-neutral-200/80 dark:border-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
                             <div className="flex items-center gap-2 text-neutral-400 text-xs font-medium mb-3">
-                                <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span className="w-5 h-5 rounded-md bg-muted flex items-center justify-center text-foreground">
                                     <ShoppingBag className="w-3 h-3" />
                                 </span>
                                 <span className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">Avg. Order Value</span>
@@ -521,7 +521,7 @@ export default function DashboardPage() {
                                     {formatShortRupiah(avgOrderValue)}
                                 </p>
                                 <div className="flex items-center gap-1.5 mt-2 text-[10px]">
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">
                                         <ArrowUpRight className="w-3 h-3" />
                                         {stats.totalProducts}
                                     </span>
@@ -570,7 +570,7 @@ export default function DashboardPage() {
                                                 return (
                                                     <div className="p-3 bg-white dark:bg-neutral-900 rounded-xl shadow-xl border border-neutral-200/80 dark:border-neutral-800 text-xs">
                                                         <p className="font-semibold text-neutral-500 mb-1">{selectedDate.toLocaleDateString("en-US", { month: "short" })} {data.label}</p>
-                                                        <p className="font-black text-indigo-600 dark:text-indigo-400 text-sm font-mono">
+                                                        <p className="font-black text-foreground text-sm font-mono">
                                                             {formatRupiah(data.revenue)}
                                                         </p>
                                                         <p className="text-[10px] text-neutral-400 mt-0.5">{data.count} paid orders</p>
@@ -618,7 +618,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="h-2 w-full bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-indigo-600 rounded-full transition-all duration-700"
+                                        className="h-full bg-neutral-900 dark:bg-neutral-100 rounded-full transition-all duration-700"
                                         style={{ width: `${tukarPercent}%` }}
                                     />
                                 </div>
@@ -635,7 +635,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="h-2 w-full bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-indigo-500 rounded-full transition-all duration-700"
+                                        className="h-full bg-neutral-700 dark:bg-neutral-300 rounded-full transition-all duration-700"
                                         style={{ width: `${jualPercent}%` }}
                                     />
                                 </div>
@@ -652,7 +652,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="h-2 w-full bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-indigo-400 rounded-full transition-all duration-700"
+                                        className="h-full bg-neutral-500 dark:bg-neutral-500 rounded-full transition-all duration-700"
                                         style={{ width: `${beliPercent}%` }}
                                     />
                                 </div>
@@ -669,7 +669,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="h-2 w-full bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-indigo-300 rounded-full transition-all duration-700"
+                                        className="h-full bg-neutral-300 dark:bg-neutral-700 rounded-full transition-all duration-700"
                                         style={{ width: `${lamaPercent}%` }}
                                     />
                                 </div>
@@ -694,7 +694,7 @@ export default function DashboardPage() {
                         </div>
                         <a
                             href="/dashboard/transaksi"
-                            className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 flex items-center gap-1 cursor-pointer"
+                            className="text-xs font-semibold text-foreground hover:text-muted-foreground flex items-center gap-1 cursor-pointer"
                         >
                             View All
                         </a>
@@ -737,7 +737,7 @@ export default function DashboardPage() {
                                         </TableCell>
                                         <TableCell className="py-3.5 text-center">
                                             {isPaid ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                                                     Settled
                                                 </span>
                                             ) : isDraft ? (

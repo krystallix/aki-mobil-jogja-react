@@ -253,7 +253,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                 {/* Apple-style Window Header */}
                 <DialogHeader className="px-5 py-4 border-b border-neutral-200/70 bg-white shrink-0 flex flex-row items-center justify-between space-y-0">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-muted border border-border flex items-center justify-center text-foreground shrink-0">
                             <MessageSquare className="w-4 h-4" />
                         </div>
                         <div>
@@ -279,7 +279,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                     placeholder="Search name, phone, or battery..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="pl-8 h-9 text-xs bg-neutral-50 border-neutral-200 rounded-lg text-neutral-800 placeholder:text-neutral-400 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-500"
+                                    className="pl-8 h-9 text-xs bg-neutral-50 border-neutral-200 rounded-lg text-neutral-800 placeholder:text-neutral-400 focus-visible:ring-foreground/15 focus-visible:border-foreground"
                                 />
                             </div>
 
@@ -342,7 +342,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                             key={tx.id}
                                             onClick={() => setSelectedTxId(tx.id)}
                                             className={`relative px-3 py-2 rounded-lg border text-left cursor-pointer transition-all ${isSelected
-                                                ? "bg-indigo-50/50 border-indigo-500 ring-1 ring-indigo-500/20 shadow-2xs"
+                                                ? "bg-neutral-100/80 border-foreground shadow-2xs"
                                                 : "bg-white hover:border-neutral-300 border-neutral-200/80 shadow-2xs"
                                                 }`}
                                         >
@@ -357,7 +357,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                                 </div>
 
                                                 {isContacted ? (
-                                                    <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium shrink-0">
+                                                    <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium shrink-0">
                                                         <CheckCircle2 className="w-2.5 h-2.5" />
                                                         Contacted
                                                     </span>
@@ -413,7 +413,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                     {activeTx.crm_follow_up_at && (
                                         <div className="text-right text-xs shrink-0">
                                             <span className="text-neutral-400 text-[11px] block">Follow-up Terakhir</span>
-                                            <span className="font-semibold text-primary font-mono text-xs">
+                                            <span className="font-semibold text-emerald-700 font-mono text-xs">
                                                 {new Date(activeTx.crm_follow_up_at).toLocaleDateString("id-ID", {
                                                     day: "numeric",
                                                     month: "short",
@@ -438,7 +438,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                                 size="sm"
                                                 onClick={() => setTemplateType("mobil")}
                                                 className={`flex-1 h-8 py-1.5 px-3 rounded-md font-medium text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${templateType === "mobil"
-                                                    ? "bg-indigo-600 text-white font-semibold shadow-xs hover:bg-indigo-700 hover:text-white"
+                                                    ? "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
                                                     : "text-neutral-600 hover:text-neutral-900 hover:bg-transparent"
                                                     }`}
                                             >
@@ -451,7 +451,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                                 size="sm"
                                                 onClick={() => setTemplateType("standar")}
                                                 className={`flex-1 h-8 py-1.5 px-3 rounded-md font-medium text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${templateType === "standar"
-                                                    ? "bg-indigo-600 text-white font-semibold shadow-xs hover:bg-indigo-700 hover:text-white"
+                                                    ? "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
                                                     : "text-neutral-600 hover:text-neutral-900 hover:bg-transparent"
                                                     }`}
                                             >
@@ -504,7 +504,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                             className="h-7 text-xs px-2.5 rounded-lg border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 gap-1.5 shadow-2xs"
                                         >
                                             {isCopied ? (
-                                                <Check className="w-3 h-3 text-primary" />
+                                                <Check className="w-3 h-3 text-emerald-600" />
                                             ) : (
                                                 <Copy className="w-3 h-3 text-neutral-500" />
                                             )}
@@ -515,7 +515,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                     <Textarea
                                         value={messageText}
                                         onChange={(e) => setMessageText(e.target.value)}
-                                        className="flex-1 resize-none text-xs sm:text-sm font-sans leading-relaxed p-3.5 bg-neutral-50/50 border-neutral-200/90 rounded-xl text-neutral-900 focus-visible:ring-indigo-500/20 focus-visible:border-indigo-500"
+                                        className="flex-1 resize-none text-xs sm:text-sm font-sans leading-relaxed p-3.5 bg-neutral-50/50 border-neutral-200/90 rounded-xl text-neutral-900 focus-visible:ring-foreground/15 focus-visible:border-foreground"
                                         placeholder="Type follow-up message..."
                                     />
                                 </div>
@@ -523,7 +523,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                 {/* Bottom Action Toolbar */}
                                 <div className="p-4 sm:px-6 border-t border-neutral-200/70 bg-white flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                                     <div className="text-xs text-neutral-500 flex items-center gap-1.5">
-                                        <Phone className="w-3.5 h-3.5 text-indigo-600" />
+                                        <Phone className="w-3.5 h-3.5 text-foreground" />
                                         <span>WhatsApp Number:</span>
                                         <span className="font-mono font-semibold text-neutral-800 tabular-nums">
                                             {cleanPhone ? `+${cleanPhone}` : "Unavailable"}
@@ -552,7 +552,7 @@ Jika ada kendala seputar kelistrikan atau butuh konsultasi aki, jangan ragu untu
                                             onClick={handleSendWhatsApp}
                                             className={`inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold h-10 px-5 shadow-xs transition-all active:scale-[0.98] flex-1 sm:flex-none ${!cleanPhone
                                                 ? "pointer-events-none opacity-40 bg-neutral-200 text-neutral-500"
-                                                : "bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+                                                : "bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
                                                 }`}
                                         >
                                             <Send className="w-4 h-4" />

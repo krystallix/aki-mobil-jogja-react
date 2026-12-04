@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         '@type': 'Product',
         name: product.nama,
         image: product.gambar ? [product.gambar] : ['https://akimobiljogja.com/android-chrome-512x512.png'],
-        description: product.deskripsi || `Jual aki mobil ${product.nama} terbaik di Jogja via Siswanto Aki.`,
+        description: `Jual aki mobil ${product.nama} terbaik di Jogja via Siswanto Aki.`,
         sku: product.tipe ? String(product.tipe) : `AMJ-${product.id}`,
         mpn: product.tipe ? String(product.tipe) : `AMJ-${product.id}`,
         brand: {

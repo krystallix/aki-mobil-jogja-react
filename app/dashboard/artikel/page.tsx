@@ -363,15 +363,13 @@ export default function ArtikelPage() {
         new Set(articles.map(a => a.kategori?.trim() || 'Umum'))
     ).sort();
 
-    const presetCategories = Array.from(
-        new Set([
-            'Tips Perawatan',
-            'Panduan Memilih Aki',
-            'Masalah & Solusi',
-            'Berita Otomotif',
-            ...articles.map(a => a.kategori?.trim()).filter(Boolean) as string[],
-        ])
-    );
+    const dynamicCategories = Array.from(
+        new Set(
+            articles
+                .map(a => a.kategori?.trim())
+                .filter((k): k is string => Boolean(k))
+        )
+    ).sort();
 
     const filteredArticles = articles.filter(a => {
         const cat = a.kategori?.trim() || 'Umum';
@@ -471,7 +469,7 @@ export default function ArtikelPage() {
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                                                 <div className="flex flex-wrap items-center gap-1.5">
-                                                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${article.status === 'published' ? 'bg-foreground text-background' : 'bg-neutral-100 text-neutral-500 border border-neutral-200'}`}>
+                                                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${article.status === 'published' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-500 border border-neutral-200'}`}>
                                                         {article.status}
                                                     </span>
                                                     <span className="px-1.5 py-0.5 rounded text-[9px] font-medium bg-neutral-100 dark:bg-neutral-800 text-foreground border border-border/60 truncate max-w-[120px]">
@@ -511,8 +509,8 @@ export default function ArtikelPage() {
                                                     >
                                                         {copiedId === article.id ? (
                                                             <>
-                                                                <Check className="h-4 w-4 mr-2 text-primary" />
-                                                                <span className="text-primary font-bold">Link Tersalin!</span>
+                                                                <Check className="h-4 w-4 mr-2 text-emerald-600" />
+                                                                <span className="text-emerald-600 font-bold">Link Tersalin!</span>
                                                             </>
                                                         ) : (
                                                             <>
@@ -637,7 +635,10 @@ export default function ArtikelPage() {
                                     </div>
                                 </div>
                                 <div className="flex flex-wrap gap-2 w-full md:w-auto items-center">
-                                    <AiArtikelGenerator onGenerated={handleAiGenerated} />
+                                    <AiArtikelGenerator
+                                        onGenerated={handleAiGenerated}
+                                        existingCategories={dynamicCategories}
+                                    />
                                     <Button
                                         variant="outline"
                                         onClick={() => handleSave(false)}
@@ -846,27 +847,29 @@ export default function ArtikelPage() {
                                                     <Input
                                                         value={formData.kategori || ''}
                                                         onChange={(e) => setFormData(prev => ({ ...prev, kategori: e.target.value }))}
-                                                        placeholder="Pilih atau ketik kategori baru..."
+                                                        placeholder="Ketik atau pilih kategori yang sudah ada..."
                                                         className="h-10 rounded-lg border-border/60"
                                                     />
-                                                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                                                        {presetCategories.map((kat) => {
-                                                            const isSelected = (formData.kategori || '').trim() === kat;
-                                                            return (
-                                                                <button
-                                                                    key={kat}
-                                                                    type="button"
-                                                                    onClick={() => setFormData(prev => ({ ...prev, kategori: kat }))}
-                                                                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border ${isSelected
-                                                                        ? 'bg-foreground text-background border-foreground'
-                                                                        : 'bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/40'
-                                                                        }`}
-                                                                >
-                                                                    {kat}
-                                                                </button>
-                                                            );
-                                                        })}
-                                                    </div>
+                                                    {dynamicCategories.length > 0 && (
+                                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                                            {dynamicCategories.map((kat) => {
+                                                                const isSelected = (formData.kategori || '').trim() === kat;
+                                                                return (
+                                                                    <button
+                                                                        key={kat}
+                                                                        type="button"
+                                                                        onClick={() => setFormData(prev => ({ ...prev, kategori: kat }))}
+                                                                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors border ${isSelected
+                                                                            ? 'bg-foreground text-background border-foreground'
+                                                                            : 'bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/40'
+                                                                            }`}
+                                                                    >
+                                                                        {kat}
+                                                                    </button>
+                                                                );
+                                                            })}
+                                                        </div>
+                                                    )}
                                                 </div>
 
                                                 <div className="space-y-2">

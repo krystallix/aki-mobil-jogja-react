@@ -8,7 +8,7 @@ export const getProductBySlug = cache(async (slug: string) => {
     const { data, error } = await supabase
         .from("products")
         .select(`
-      *,
+      id, slug, nama, kategori, merek, tipe, harga_tukar, harga_jual, stok, garansi, gambar, kondisi, created_at, updated_at,
       specifications (
         kapasitas,
         voltase,
