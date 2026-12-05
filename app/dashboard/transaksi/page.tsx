@@ -8,6 +8,7 @@ import {
     Trash2, FileText, ShieldCheck, ShieldAlert
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -720,7 +721,21 @@ export default function TransaksiPage() {
                         <ScrollArea className="flex-1 min-h-0">
                             <div className="p-3 flex flex-col gap-2">
                                 {isLoading ? (
-                                    <div className="flex justify-center p-8"><Loader2 className="w-6 h-6 animate-spin text-foreground" /></div>
+                                    <div className="flex flex-col gap-2">
+                                        {Array.from({ length: 6 }).map((_, idx) => (
+                                            <div key={idx} className="p-3 rounded-xl border border-border/60 bg-card space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <Skeleton className="h-3 w-24" />
+                                                    <Skeleton className="h-4 w-16 rounded-full" />
+                                                </div>
+                                                <Skeleton className="h-4 w-3/4" />
+                                                <div className="flex items-center justify-between pt-1">
+                                                    <Skeleton className="h-3 w-20" />
+                                                    <Skeleton className="h-4 w-24" />
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
                                 ) : filteredTransactions.map((tx) => (
                                     <div
                                         key={tx.id}

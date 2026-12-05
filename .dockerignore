@@ -1,0 +1,15 @@
+.git
+.gitignore
+.next
+node_modules
+.env
+.env.*
+!.env.example
+.agents
+.vscode
+*.md
+migrations
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+.DS_Store

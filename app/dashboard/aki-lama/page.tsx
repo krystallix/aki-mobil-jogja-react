@@ -7,6 +7,7 @@ import { AkiLamaData } from "@/lib/supabase/types";
 import { toast } from "sonner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Label } from "@/components/ui/label";
@@ -228,8 +229,22 @@ export default function AkiLamaPage() {
 
                         <div className="p-0">
                             {isLoading ? (
-                                <div className="flex items-center justify-center py-12">
-                                    <Loader2 className="w-8 h-8 animate-spin text-foreground" />
+                                <div className="divide-y divide-neutral-100 dark:divide-border/40">
+                                    {Array.from({ length: 5 }).map((_, idx) => (
+                                        <div key={idx} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 md:p-5 gap-4">
+                                            <div className="space-y-2 flex-1 w-full">
+                                                <div className="flex items-center gap-2">
+                                                    <Skeleton className="h-5 w-44" />
+                                                    <Skeleton className="h-5 w-16 rounded-full" />
+                                                </div>
+                                                <Skeleton className="h-3.5 w-60 max-w-full" />
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Skeleton className="h-8 w-24 rounded-lg" />
+                                                <Skeleton className="h-8 w-8 rounded-lg" />
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             ) : filteredList.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-16 text-center px-4">

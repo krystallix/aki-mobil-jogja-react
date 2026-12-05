@@ -21,6 +21,7 @@ import {
     UserCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -269,8 +270,17 @@ export default function PelangganPage() {
                         <ScrollArea className="flex-1 min-h-0">
                             <div className="p-2.5 flex flex-col gap-1.5">
                                 {isLoading ? (
-                                    <div className="flex justify-center p-8">
-                                        <Loader2 className="w-5 h-5 animate-spin text-foreground" />
+                                    <div className="flex flex-col gap-2">
+                                        {Array.from({ length: 7 }).map((_, idx) => (
+                                            <div key={idx} className="p-2.5 rounded-lg border border-border/60 bg-card space-y-2">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <Skeleton className="h-4 w-32" />
+                                                    <Skeleton className="h-4 w-12 rounded-full" />
+                                                </div>
+                                                <Skeleton className="h-3 w-28" />
+                                                <Skeleton className="h-3 w-40" />
+                                            </div>
+                                        ))}
                                     </div>
                                 ) : filteredCustomers.map((customer, i) => (
                                     <motion.div

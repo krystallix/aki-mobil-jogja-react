@@ -4,6 +4,7 @@ import TipTapEditor from "@/components/tiptap";
 import AiArtikelGenerator from "@/components/artikel/ai-artikel-generator";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -454,8 +455,17 @@ export default function ArtikelPage() {
                         <ScrollArea className="flex-1 min-h-0 bg-neutral-50/50 dark:bg-card/30">
                             <div className="p-3 space-y-2">
                                 {isLoadingList ? (
-                                    <div className="flex justify-center p-8">
-                                        <Loader2 className="w-6 h-6 animate-spin text-foreground" />
+                                    <div className="space-y-2">
+                                        {Array.from({ length: 6 }).map((_, idx) => (
+                                            <div key={idx} className="rounded-xl p-3 border border-border/60 bg-card space-y-2">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <Skeleton className="h-4 w-16 rounded-full" />
+                                                    <Skeleton className="h-3 w-14" />
+                                                </div>
+                                                <Skeleton className="h-4 w-full" />
+                                                <Skeleton className="h-4 w-2/3" />
+                                            </div>
+                                        ))}
                                     </div>
                                 ) : filteredArticles.map((article, i) => (
                                     <motion.div
