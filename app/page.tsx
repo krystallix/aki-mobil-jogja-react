@@ -10,6 +10,7 @@ import JsonLd from "@/components/json-ld";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { fetchCategories, fetchBrands, fetchCapacities, fetchAllProducts } from "@/lib/supabase/queries";
+import { fetchGoogleReviews } from "@/lib/gmaps-reviews";
 
 export const revalidate = 300
 
@@ -67,11 +68,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-    const [categories, brands, amperes, products] = await Promise.all([
+    const [categories, brands, amperes, products, reviewsData] = await Promise.all([
         fetchCategories(),
         fetchBrands(),
         fetchCapacities(),
-        fetchAllProducts()
+        fetchAllProducts(),
+        fetchGoogleReviews()
     ]);
 
     const jsonLd = {
@@ -131,7 +133,7 @@ export default async function Page() {
                     initialProducts={products}
                 />
             </Suspense>
-            <BenefitsSection />
+            <BenefitsSection initialData={reviewsData} />
             <FaqSections />
             <Footer />
         </>

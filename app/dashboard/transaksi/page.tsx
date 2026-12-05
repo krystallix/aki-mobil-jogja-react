@@ -1372,8 +1372,12 @@ export default function TransaksiPage() {
                                 background: mainWarrantyItem.warranty.isActive ? '#ecfdf5' : '#fef2f2',
                                 color: mainWarrantyItem.warranty.isActive ? '#064e3b' : '#7f1d1d'
                             }}>
-                                <div style={{ fontSize: '20px' }}>
-                                    {mainWarrantyItem.warranty.isActive ? '🛡️' : '⚠️'}
+                                <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+                                    {mainWarrantyItem.warranty.isActive ? (
+                                        <ShieldCheck style={{ width: '24px', height: '24px', color: '#059669' }} />
+                                    ) : (
+                                        <ShieldAlert style={{ width: '24px', height: '24px', color: '#dc2626' }} />
+                                    )}
                                 </div>
                                 <div>
                                     <p style={{ margin: 0, fontSize: '14px', fontWeight: 700 }}>
