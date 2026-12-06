@@ -1,5 +1,4 @@
-import { createClient, createNoStoreClient } from "@/lib/supabase/client"
-import { SupabaseClient } from "@supabase/supabase-js"
+import { createClient, createNoStoreClient, type AppSupabaseClient } from "@/lib/supabase/client"
 import { ProductData, SpecificationData, ProductFilters } from "./types"
 import { deleteProductImage } from "./storage"
 
@@ -8,7 +7,7 @@ import { deleteProductImage } from "./storage"
 // ============================================
 
 export async function createProduct(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     productData: ProductData,
     specData: Omit<SpecificationData, "product_id">,
     applications: string[]
@@ -114,7 +113,7 @@ export const fetchAllProducts = async () => {
     }))
 }
 
-export const fetchAllProductsNoStore = async (client?: SupabaseClient) => {
+export const fetchAllProductsNoStore = async (client?: AppSupabaseClient) => {
     const supabase = client || createNoStoreClient()
     const { data, error } = await supabase
         .from("products")
@@ -272,7 +271,7 @@ export const fetchRelatedProducts = async (capacity: string, excludeId: string) 
     return data || []
 }
 
-export async function getProductById(supabase: SupabaseClient, id: string) {
+export async function getProductById(supabase: AppSupabaseClient, id: string) {
     const { data, error } = await supabase
         .from("products")
         .select(
@@ -290,7 +289,7 @@ export async function getProductById(supabase: SupabaseClient, id: string) {
 }
 
 export async function updateProductWithTransaction(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     productId: string,
     productData: Partial<ProductData>,
     specData?: Partial<Omit<SpecificationData, "product_id">>,
@@ -329,7 +328,7 @@ export async function updateProductWithTransaction(
 }
 
 export async function deleteProductWithTransaction(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     productId: string
 ) {
     const { data, error } = await supabase.rpc("delete_product_with_transaction", {
@@ -359,7 +358,7 @@ export async function deleteProductWithTransaction(
     }
 }
 
-export async function deleteProductOnly(supabase: SupabaseClient, productId: string) {
+export async function deleteProductOnly(supabase: AppSupabaseClient, productId: string) {
     const { data, error } = await supabase.rpc("delete_product_with_transaction", {
         p_product_id: productId,
     })
@@ -373,7 +372,7 @@ export async function deleteProductOnly(supabase: SupabaseClient, productId: str
     return data
 }
 
-export async function getProductCount(supabase: SupabaseClient) {
+export async function getProductCount(supabase: AppSupabaseClient) {
     const { count, error } = await supabase
         .from("products")
         .select("*", { count: "exact", head: true })
@@ -382,7 +381,7 @@ export async function getProductCount(supabase: SupabaseClient) {
     return count || 0
 }
 
-export async function getLowStockProducts(supabase: SupabaseClient, threshold: number = 5) {
+export async function getLowStockProducts(supabase: AppSupabaseClient, threshold: number = 5) {
     const { data, error } = await supabase
         .from("products")
         .select("id, nama, stok, merek")

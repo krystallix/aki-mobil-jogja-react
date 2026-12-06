@@ -1,5 +1,4 @@
-import { createClient } from "@/lib/supabase/client"
-import { SupabaseClient } from "@supabase/supabase-js"
+import { createClient, type AppSupabaseClient } from "@/lib/supabase/client"
 import { cache } from "react"
 import { ArticleFilters, ArticleData } from "./types"
 import { uploadBase64ImageToSupabase, cleanupOrphanedImagesWithFeatured, deleteArticleImages } from "./storage"
@@ -244,7 +243,7 @@ export async function upsertArticle(articleData: ArticleData) {
     }
 }
 
-export async function deleteArticle(supabase: SupabaseClient, id: string) {
+export async function deleteArticle(supabase: AppSupabaseClient, id: string) {
     try {
         const { data: article } = await supabase
             .from("artikel")

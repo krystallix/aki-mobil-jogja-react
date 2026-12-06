@@ -1,4 +1,4 @@
-import { SupabaseClient } from "@supabase/supabase-js"
+import type { AppSupabaseClient } from "@/lib/supabase/client"
 import { normalizeFileName, getCategoryFolder, base64ToFile, extractImageUrls } from "./utils"
 
 // ============================================
@@ -11,7 +11,7 @@ import { normalizeFileName, getCategoryFolder, base64ToFile, extractImageUrls } 
  * Example: incoe/hybrid/ns40.png
  */
 export async function uploadProductImage(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     file: File,
     merek: string,
     kategori: string,
@@ -67,7 +67,7 @@ export async function uploadProductImage(
  * Delete product image from Supabase Storage
  */
 export async function deleteProductImage(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     imageUrl: string
 ): Promise<boolean> {
     try {
@@ -101,7 +101,7 @@ export async function deleteProductImage(
  * CONSISTENT with content images path
  */
 export async function uploadFeaturedImage(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     file: File,
     articleSlug: string
 ): Promise<string | null> {
@@ -144,7 +144,7 @@ export async function uploadFeaturedImage(
  * Structure: articles/slug/images/timestamp-random.png
  */
 export async function uploadArticleContentImage(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     file: File,
     articleSlug: string
 ): Promise<string> {
@@ -172,7 +172,7 @@ export async function uploadArticleContentImage(
 }
 
 export async function uploadBase64ImageToSupabase(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     base64: string,
     articleSlug: string
 ): Promise<string> {
@@ -211,7 +211,7 @@ export async function uploadBase64ImageToSupabase(
  * Delete single image by URL
  */
 export async function deleteImageByUrl(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     imageUrl: string
 ): Promise<boolean> {
     try {
@@ -244,7 +244,7 @@ export async function deleteImageByUrl(
  * Deletes ALL images: featured + content images
  */
 export async function deleteArticleImages(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     articleSlug: string
 ): Promise<boolean> {
     try {
@@ -282,7 +282,7 @@ export async function deleteArticleImages(
  * Now handles both content images and featured image changes
  */
 export async function cleanupOrphanedImagesWithFeatured(
-    supabase: SupabaseClient,
+    supabase: AppSupabaseClient,
     oldContent: string,
     newContent: string,
     oldFeaturedImage: string | null,

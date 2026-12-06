@@ -48,7 +48,9 @@ async function fetchBatteryRecommendations(): Promise<BatteryRec[]> {
     const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
     if (!url || !key) return [];
 
-    const supabase = createClient(url, key);
+    const supabase = createClient(url, key, {
+        db: { schema: "akimobiljogja" },
+    });
     const { data, error } = await supabase
         .from("v_battery_recommendations")
         .select("*")

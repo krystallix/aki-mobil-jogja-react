@@ -12,6 +12,7 @@ export async function proxy(request: NextRequest) {
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,
         {
+            db: { schema: "akimobiljogja" },
             cookies: {
                 getAll() {
                     return request.cookies.getAll();
