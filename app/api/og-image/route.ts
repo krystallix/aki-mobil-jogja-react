@@ -22,6 +22,7 @@ export async function GET(req: NextRequest) {
 
   // Only allow proxying from our own Supabase instance
   const ALLOWED_HOSTS = [
+    "db.arkane.my.id",
     "supabase.arkane.my.id",
     "yknjcqihexwskwbuiurh.supabase.co",
   ]

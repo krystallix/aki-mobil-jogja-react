@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Funnel, Search, X } from "lucide-react";
@@ -56,8 +56,13 @@ export default function CatalogSection({
         return searchParams.get('q') || "";
     });
     const [sheetOpen, setSheetOpen] = useState(false);
+    const isFirstRender = useRef(true);
 
     useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
         const params = new URLSearchParams();
         if (searchQuery) params.set('q', searchQuery);
         if (selectedCategories.length > 0) params.set('kategori', selectedCategories.join(','));

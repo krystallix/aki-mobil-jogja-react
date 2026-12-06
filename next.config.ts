@@ -6,10 +6,18 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'supabase.arkane.my.id',
+        port: '',
+        pathname: '/storage/v1/object/public/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'db.arkane.my.id',
         port: '',
         pathname: '/storage/v1/object/public/**',
       },

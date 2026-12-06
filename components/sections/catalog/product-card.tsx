@@ -1,5 +1,6 @@
 "use client"
 import { MessageCircle, ShieldCheck, Zap } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { formatAmpere, formatGaransi } from "@/lib/utils";
 
@@ -60,11 +61,15 @@ export default function ProductCard({ product }: ProductCardProps) {
                         {product.merek}
                     </span>
                 )}
-                <img
-                    src={product.gambar}
-                    alt={product.nama}
-                    className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                />
+                {product.gambar && (
+                    <Image
+                        src={product.gambar}
+                        alt={product.nama}
+                        fill
+                        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 280px"
+                        className="object-contain p-6 group-hover:scale-105 transition-transform duration-300"
+                    />
+                )}
             </div>
 
             {/* Card Body */}

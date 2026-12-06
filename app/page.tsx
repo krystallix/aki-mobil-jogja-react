@@ -7,8 +7,6 @@ import CatalogSection from "@/components/sections/catalog/catalog-sections";
 import FaqSections from "@/components/sections/faq";
 import Footer from "@/components/sections/footer";
 import JsonLd from "@/components/json-ld";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { fetchCategories, fetchBrands, fetchCapacities, fetchAllProducts } from "@/lib/supabase/queries";
 import { fetchGoogleReviews } from "@/lib/gmaps-reviews";
 
@@ -121,9 +119,7 @@ export default async function Page() {
     return (
         <>
             <JsonLd data={jsonLd} />
-            <Analytics />
             <SiteHeader />
-            <SpeedInsights />
             <HeroSection />
             <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>}>
                 <CatalogSection

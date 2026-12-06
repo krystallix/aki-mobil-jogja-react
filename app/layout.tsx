@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Roboto_Slab } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -7,21 +7,17 @@ import ProgressBarProvider from "@/components/ProgressBar";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import { Suspense } from "react";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-
-const robotoSlab = Roboto_Slab({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-heading',
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-sans',
+  display: 'swap',
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -76,10 +72,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${robotoSlab.variable} antialiased`}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable}`}
-      >
+    <html lang="id" className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body>
         <Suspense>
           <ProgressBarProvider>
             <TooltipProvider>

@@ -317,7 +317,7 @@ export default function BenefitsSection({ initialData }: BenefitsSectionProps) {
                     ) : (
                         <>
                             <div className="min-h-[200px] sm:min-h-[220px] flex flex-col justify-center">
-                                <AnimatePresence mode="wait">
+                                <AnimatePresence mode="wait" initial={false}>
                                     <motion.div
                                         key={active.id}
                                         initial={{ opacity: 0, y: 8 }}

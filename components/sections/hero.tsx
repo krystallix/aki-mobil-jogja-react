@@ -28,7 +28,7 @@ const slides: Slide[] = [
         eyebrow: "Layanan 24 Jam · Antar Pasang",
         title: "Aki Soak?\nHubungi Kami!",
         subtitle: "Teknisi berpengalaman. Harga transparan. Garansi resmi.",
-        image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/first_hero.png",
+        image: "https://db.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/first_hero.png",
         imageAlt: "Siswanto Aki",
         ctaLabel: "Konsultasi Gratis",
         ctaHref: whatsappUrl,
@@ -38,7 +38,7 @@ const slides: Slide[] = [
         eyebrow: "Aki Kering · Maintenance Free",
         title: "Bebas\nPerawatan",
         subtitle: "Tanpa isi ulang air aki. Tahan lama 2–3× lebih panjang dari aki konvensional.",
-        image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/kering.webp",
+        image: "https://db.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/kering.webp",
         imageAlt: "Aki Kering MF",
         ctaLabel: "Lihat Produk",
         ctaHref: "/katalog?q=kering",
@@ -48,7 +48,7 @@ const slides: Slide[] = [
         eyebrow: "Aki Basah · Paling Ekonomis",
         title: "Harga\nTerjangkau",
         subtitle: "Pilihan paling hemat untuk kendaraan harian. Tersedia di semua tipe.",
-        image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/basah.webp",
+        image: "https://db.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/basah.webp",
         imageAlt: "Aki Basah",
         ctaLabel: "Lihat Produk",
         ctaHref: "/katalog?q=basah",
@@ -58,7 +58,7 @@ const slides: Slide[] = [
         eyebrow: "Aki Hybrid · Teknologi Terkini",
         title: "Seimbang\nPerforma & Harga",
         subtitle: "Kombinasi teknologi kering & basah. Performa stabil, perawatan minimal.",
-        image: "https://supabase.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/hybrid.webp",
+        image: "https://db.arkane.my.id/storage/v1/object/public/aki-mobil-jogja/hero/hybrid.webp",
         imageAlt: "Aki Hybrid",
         ctaLabel: "Lihat Produk",
         ctaHref: "/katalog?q=hybrid",
@@ -101,7 +101,7 @@ export default function HeroSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Left Column — Editorial Copy & Actions */}
                     <div className="lg:col-span-6 flex flex-col justify-center">
-                        <AnimatePresence mode="wait">
+                        <AnimatePresence mode="wait" initial={false}>
                             <motion.div
                                 key={`text-${slide.id}`}
                                 initial={{ opacity: 0, y: 10 }}
@@ -198,7 +198,7 @@ export default function HeroSection() {
                             }}
                             className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing"
                         >
-                            <AnimatePresence custom={direction} mode="wait">
+                            <AnimatePresence custom={direction} mode="wait" initial={false}>
                                 <motion.div
                                     key={`img-${slide.id}`}
                                     custom={direction}
@@ -213,8 +213,7 @@ export default function HeroSection() {
                                         alt={slide.imageAlt}
                                         fill
                                         className={`object-contain object-center ${slide.id === "intro" ? "scale-115 sm:scale-120 lg:scale-130" : "scale-105 lg:scale-110"}`}
-                                        priority={current === 0}
-                                        sizes="(max-width: 1024px) 100vw, 55vw"
+                                        sizes="(min-width: 1024px) 520px, 1px"
                                     />
                                 </motion.div>
                             </AnimatePresence>

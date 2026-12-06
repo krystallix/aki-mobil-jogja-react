@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/select"
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface ProductGridProps {
     products: any[];
@@ -113,22 +112,6 @@ export default function ProductGrid({ products, onAddToCart, onReset }: ProductG
         return pages;
     };
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.05
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, scale: 0.9 },
-        visible: { opacity: 1, scale: 1, transition: { duration: 0.3 } },
-        exit: { opacity: 0, scale: 0.9, transition: { duration: 0.2 } }
-    };
-
     return (
         <div className="w-full">
             <div className="mb-4 flex items-center justify-between gap-2">
@@ -169,32 +152,16 @@ export default function ProductGrid({ products, onAddToCart, onReset }: ProductG
 
             {currentProducts.length > 0 ? (
                 <>
-                    <motion.div
-                        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        key={currentPage + sortBy}
-                    >
-                        <AnimatePresence mode="popLayout">
-                            {currentProducts.map(product => (
-                                <motion.div
-                                    key={product.id}
-                                    variants={itemVariants}
-                                    initial="hidden"
-                                    animate="visible"
-                                    exit="exit"
-                                    layout
-                                    className="h-full"
-                                >
-                                    <ProductCard
-                                        product={product}
-                                        onAddToCart={onAddToCart}
-                                    />
-                                </motion.div>
-                            ))}
-                        </AnimatePresence>
-                    </motion.div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {currentProducts.map(product => (
+                            <div key={product.id} className="h-full">
+                                <ProductCard
+                                    product={product}
+                                    onAddToCart={onAddToCart}
+                                />
+                            </div>
+                        ))}
+                    </div>
 
 
                     {totalPages > 1 && (
@@ -275,11 +242,7 @@ export default function ProductGrid({ products, onAddToCart, onReset }: ProductG
                     )}
                 </>
             ) : (
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="p-12 text-center border rounded-lg"
-                >
+                <div className="p-12 text-center border rounded-lg">
                     <div className="space-y-4">
                         <div className="space-y-2">
                             <p className="text-lg font-medium text-foreground">
@@ -302,7 +265,7 @@ export default function ProductGrid({ products, onAddToCart, onReset }: ProductG
                             </Button>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             )}
         </div>
     );
