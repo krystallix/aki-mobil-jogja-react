@@ -108,6 +108,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
 
     const selectedKategori = form.watch("kategori")
     const isJasa = selectedKategori === "Jasa"
+    const isNonBattery = isJasa || selectedKategori === "Aksesoris"
 
     useEffect(() => {
         if (product && open) {
@@ -311,13 +312,13 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
             }
 
             const specData = {
-                kapasitas: isJasa ? "-" : values.kapasitas,
-                voltase: isJasa ? "-" : values.voltase,
-                panjang: values.panjang === "" || isJasa ? null : Number(values.panjang) || null,
-                lebar: values.lebar === "" || isJasa ? null : Number(values.lebar) || null,
-                tinggi: values.tinggi === "" || isJasa ? null : Number(values.tinggi) || null,
-                berat: values.berat === "" || isJasa ? null : Number(values.berat) || null,
-                polaritas: isJasa ? null : values.polaritas || null,
+                kapasitas: isNonBattery ? "-" : values.kapasitas,
+                voltase: isNonBattery ? "-" : values.voltase,
+                panjang: values.panjang === "" || isNonBattery ? null : Number(values.panjang) || null,
+                lebar: values.lebar === "" || isNonBattery ? null : Number(values.lebar) || null,
+                tinggi: values.tinggi === "" || isNonBattery ? null : Number(values.tinggi) || null,
+                berat: values.berat === "" || isNonBattery ? null : Number(values.berat) || null,
+                polaritas: isNonBattery ? null : values.polaritas || null,
             }
 
             // 1. Update tabel products langsung
@@ -369,7 +370,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
             }
             console.log("[EDIT] Old applications deleted ✅")
 
-            if (!isJasa && mobil.length > 0) {
+            if (!isNonBattery && mobil.length > 0) {
                 const appRows = mobil.map((nama) => ({ product_id: product.id, nama_mobil: nama }))
                 console.log("[EDIT] Inserting applications:", appRows.length, "items")
                 const { error: insertAppError } = await supabase
@@ -565,6 +566,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
                                                                     Aki Kering (MF)
                                                                 </SelectItem>
                                                                 <SelectItem value="Aki Hybrid">Aki Hybrid</SelectItem>
+                                                                <SelectItem value="Aksesoris">Aksesoris</SelectItem>
                                                                 <SelectItem value="Jasa">Jasa</SelectItem>
                                                             </SelectContent>
                                                         </Select>
@@ -638,7 +640,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
                                         </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                            {!isJasa && (
+                                            {!isNonBattery && (
                                                 <FormField
                                                     control={form.control}
                                                     name="harga_tukar"
@@ -663,7 +665,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
                                                 control={form.control}
                                                 name="stok"
                                                 render={({ field }) => (
-                                                    <FormItem className={isJasa ? "sm:col-span-2" : ""}>
+                                                    <FormItem className={isNonBattery ? "sm:col-span-2" : ""}>
                                                         <FormLabel className="text-xs font-semibold">Stok Unit</FormLabel>
                                                         <FormControl>
                                                             <Input
@@ -681,7 +683,7 @@ export function EditProductDialog({ product, open, onOpenChange, onSuccess }: Ed
                                         </div>
                                     </div>
 
-                                    {!isJasa && (
+                                    {!isNonBattery && (
                                         <>
                                             <div className="space-y-4">
                                                 <h3 className="text-[12px] flex items-center gap-2.5 font-black uppercase tracking-widest text-muted-foreground pb-2">

@@ -7,7 +7,7 @@ import html2canvas from "html2canvas-pro";
 import { toast } from "sonner";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
-import { formatDateWIB } from "@/lib/utils";
+import { formatDateWIB, shouldHideGaransi } from "@/lib/utils";
 
 export default function InvoiceClientView({ transaction }: { transaction: any }) {
     const invoiceRef = useRef<HTMLDivElement>(null);
@@ -38,6 +38,7 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
         const match = item.garansi.match(/(\d+)\s*Bulan/i);
         if (!match) return null;
         const months = parseInt(match[1]);
+        if (months <= 0) return null;
         const startDate = new Date(createdAt);
         const endDate = new Date(startDate);
         endDate.setMonth(endDate.getMonth() + months);
@@ -273,7 +274,9 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                             <div className="flex items-start justify-between gap-2">
                                                 <div>
                                                     <p className="text-xs font-bold text-gray-900">{item.nama_produk}</p>
-                                                    <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                    {!shouldHideGaransi(item.garansi) && (
+                                                        <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi?.trim() ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                    )}
                                                 </div>
                                                 <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                     {item.kondisi || 'baru'}
@@ -320,7 +323,9 @@ export default function InvoiceClientView({ transaction }: { transaction: any })
                                                                 {item.kondisi || 'baru'}
                                                             </span>
                                                         </div>
-                                                        <p className="text-xs text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                        {!shouldHideGaransi(item.garansi) && (
+                                                            <p className="text-xs text-gray-500 mt-0.5">{item.garansi?.trim() ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                        )}
                                                     </td>
                                                     <td className="py-4 px-4 text-sm text-center font-medium">{item.qty}</td>
                                                     <td className="py-4 px-4 text-sm text-right font-medium">{formatRupiah(item.subtotal / (item.qty || 1))}</td>

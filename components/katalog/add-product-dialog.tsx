@@ -101,6 +101,7 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
 
     const selectedKategori = form.watch("kategori")
     const isJasa = selectedKategori === "Jasa"
+    const isNonBattery = isJasa || selectedKategori === "Aksesoris"
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
@@ -225,17 +226,17 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
             }
 
             const specData = {
-                kapasitas: isJasa ? "-" : values.kapasitas,
-                voltase: isJasa ? "-" : values.voltase,
-                panjang: values.panjang === "" || isJasa ? null : Number(values.panjang) || null,
-                lebar: values.lebar === "" || isJasa ? null : Number(values.lebar) || null,
-                tinggi: values.tinggi === "" || isJasa ? null : Number(values.tinggi) || null,
-                berat: values.berat === "" || isJasa ? null : Number(values.berat) || null,
-                polaritas: isJasa ? null : values.polaritas || null,
+                kapasitas: isNonBattery ? "-" : values.kapasitas,
+                voltase: isNonBattery ? "-" : values.voltase,
+                panjang: values.panjang === "" || isNonBattery ? null : Number(values.panjang) || null,
+                lebar: values.lebar === "" || isNonBattery ? null : Number(values.lebar) || null,
+                tinggi: values.tinggi === "" || isNonBattery ? null : Number(values.tinggi) || null,
+                berat: values.berat === "" || isNonBattery ? null : Number(values.berat) || null,
+                polaritas: isNonBattery ? null : values.polaritas || null,
             }
 
             // 3. Create product dengan transaction (semua atau tidak sama sekali)
-            await createProduct(supabase, productData, specData, isJasa ? [] : mobil)
+            await createProduct(supabase, productData, specData, isNonBattery ? [] : mobil)
 
             // 4. Reset form (hanya jika sukses)
             form.reset()
@@ -410,6 +411,7 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
                                                                 <SelectItem value="Aki Basah">Aki Basah</SelectItem>
                                                                 <SelectItem value="Aki Kering (MF)">Aki Kering (MF)</SelectItem>
                                                                 <SelectItem value="Aki Hybrid">Aki Hybrid</SelectItem>
+                                                                <SelectItem value="Aksesoris">Aksesoris</SelectItem>
                                                                 <SelectItem value="Jasa">Jasa</SelectItem>
                                                             </SelectContent>
                                                         </Select>
@@ -485,7 +487,7 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
                                         </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                            {!isJasa && (
+                                            {!isNonBattery && (
                                                 <FormField
                                                     control={form.control}
                                                     name="harga_tukar"
@@ -510,7 +512,7 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
                                                 control={form.control}
                                                 name="stok"
                                                 render={({ field }) => (
-                                                    <FormItem className={isJasa ? "sm:col-span-2" : ""}>
+                                                    <FormItem className={isNonBattery ? "sm:col-span-2" : ""}>
                                                         <FormLabel className="text-xs">
                                                             <RequiredLabel>Stok Unit</RequiredLabel>
                                                         </FormLabel>
@@ -530,7 +532,7 @@ export function AddProductDialog({ open, onOpenChange, onSuccess }: AddProductDi
                                         </div>
                                     </div>
 
-                                    {!isJasa && (
+                                    {!isNonBattery && (
                                         <>
                                             {/* Bagian 3: Spesifikasi Teknis */}
                                             <div className="space-y-4">

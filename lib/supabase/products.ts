@@ -1,6 +1,7 @@
 import { createClient, createNoStoreClient, type AppSupabaseClient } from "@/lib/supabase/client"
 import { ProductData, SpecificationData, ProductFilters } from "./types"
 import { deleteProductImage } from "./storage"
+import { normalizeFileName } from "./utils"
 
 // ============================================
 // PRODUCT CRUD OPERATIONS
@@ -12,35 +13,68 @@ export async function createProduct(
     specData: Omit<SpecificationData, "product_id">,
     applications: string[]
 ) {
-    const { data, error } = await supabase.rpc("create_product_with_transaction", {
-        p_nama: productData.nama,
-        p_kategori: productData.kategori,
-        p_merek: productData.merek,
-        p_tipe: productData.tipe,
-        p_harga_modal: productData.harga_modal,
-        p_harga_tukar: productData.harga_tukar,
-        p_harga_jual: productData.harga_jual,
-        p_stok: productData.stok,
-        p_garansi: productData.garansi,
-        p_gambar: productData.gambar,
-        p_kondisi: productData.kondisi,
-        p_kapasitas: specData.kapasitas,
-        p_voltase: specData.voltase,
-        p_polaritas: specData.polaritas || null,
-        p_panjang: specData.panjang || null,
-        p_lebar: specData.lebar || null,
-        p_tinggi: specData.tinggi || null,
-        p_berat: specData.berat || null,
-        p_applications: applications,
-    })
+    const slug = normalizeFileName(productData.nama)
 
-    if (error) throw error
+    // 1. Insert product
+    const { data: createdProduct, error: productError } = await supabase
+        .from("products")
+        .insert({
+            nama: productData.nama,
+            kategori: productData.kategori,
+            merek: productData.merek,
+            tipe: productData.tipe,
+            harga_modal: productData.harga_modal,
+            harga_tukar: productData.harga_tukar,
+            harga_jual: productData.harga_jual,
+            stok: productData.stok,
+            garansi: productData.garansi,
+            gambar: productData.gambar,
+            kondisi: productData.kondisi,
+            slug,
+        })
+        .select()
+        .single()
 
-    if (data && !data.success) {
-        throw new Error(data.error || "Failed to create product")
+    if (productError) throw productError
+
+    try {
+        // 2. Insert specification
+        const { error: specError } = await supabase
+            .from("specifications")
+            .insert({
+                product_id: createdProduct.id,
+                kapasitas: specData.kapasitas || "-",
+                voltase: specData.voltase || "-",
+                polaritas: specData.polaritas || null,
+                panjang: specData.panjang || null,
+                lebar: specData.lebar || null,
+                tinggi: specData.tinggi || null,
+                berat: specData.berat || null,
+            })
+
+        if (specError) throw specError
+
+        // 3. Insert applications (if any)
+        if (applications.length > 0) {
+            const appRows = applications.map((nama_mobil) => ({
+                product_id: createdProduct.id,
+                nama_mobil,
+            }))
+            const { error: appError } = await supabase
+                .from("applications")
+                .insert(appRows)
+
+            if (appError) throw appError
+        }
+
+        return createdProduct
+    } catch (error) {
+        // Rollback inserted rows if spec or applications insert fails
+        await supabase.from("applications").delete().eq("product_id", createdProduct.id)
+        await supabase.from("specifications").delete().eq("product_id", createdProduct.id)
+        await supabase.from("products").delete().eq("id", createdProduct.id)
+        throw error
     }
-
-    return data?.data
 }
 
 export const fetchCategories = async () => {
@@ -331,21 +365,36 @@ export async function deleteProductWithTransaction(
     supabase: AppSupabaseClient,
     productId: string
 ) {
-    const { data, error } = await supabase.rpc("delete_product_with_transaction", {
-        p_product_id: productId,
-    })
+    const { data: existing } = await supabase
+        .from("products")
+        .select("gambar")
+        .eq("id", productId)
+        .single()
 
-    if (error) throw error
+    const { error: appError } = await supabase
+        .from("applications")
+        .delete()
+        .eq("product_id", productId)
+    if (appError) throw appError
 
-    if (data && !data.success) {
-        throw new Error(data.error || "Failed to delete product")
-    }
+    const { error: specError } = await supabase
+        .from("specifications")
+        .delete()
+        .eq("product_id", productId)
+    if (specError) throw specError
 
-    if (data?.image_url) {
+    const { error: productError } = await supabase
+        .from("products")
+        .delete()
+        .eq("id", productId)
+    if (productError) throw productError
+
+    const imageUrl = existing?.gambar ?? null
+    if (imageUrl) {
         try {
-            const deleted = await deleteProductImage(supabase, data.image_url)
+            const deleted = await deleteProductImage(supabase, imageUrl)
             if (!deleted) {
-                console.warn("Failed to delete image from storage:", data.image_url)
+                console.warn("Failed to delete image from storage:", imageUrl)
             }
         } catch (imageError) {
             console.error("Error deleting image:", imageError)
@@ -354,22 +403,30 @@ export async function deleteProductWithTransaction(
 
     return {
         success: true,
-        deletedImageUrl: data?.image_url,
+        deletedImageUrl: imageUrl,
     }
 }
 
 export async function deleteProductOnly(supabase: AppSupabaseClient, productId: string) {
-    const { data, error } = await supabase.rpc("delete_product_with_transaction", {
-        p_product_id: productId,
-    })
+    const { error: appError } = await supabase
+        .from("applications")
+        .delete()
+        .eq("product_id", productId)
+    if (appError) throw appError
 
-    if (error) throw error
+    const { error: specError } = await supabase
+        .from("specifications")
+        .delete()
+        .eq("product_id", productId)
+    if (specError) throw specError
 
-    if (data && !data.success) {
-        throw new Error(data.error || "Failed to delete product")
-    }
+    const { error: productError } = await supabase
+        .from("products")
+        .delete()
+        .eq("id", productId)
+    if (productError) throw productError
 
-    return data
+    return { success: true }
 }
 
 export async function getProductCount(supabase: AppSupabaseClient) {

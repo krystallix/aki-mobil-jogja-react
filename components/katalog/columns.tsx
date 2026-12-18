@@ -75,7 +75,7 @@ export const columns: ColumnDef<Battery>[] = [
                     bgColor = "bg-neutral-200 text-neutral-900"
                 } else if (kategoriLower.includes("mf") || kategoriLower.includes("kering")) {
                     bgColor = "bg-primary/10 text-primary"
-                } else if (kategoriLower.includes("jasa")) {
+                } else if (kategoriLower.includes("jasa") || kategoriLower.includes("aksesoris")) {
                     bgColor = "bg-neutral-100 text-neutral-700"
                 }
             }

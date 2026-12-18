@@ -18,6 +18,7 @@ export function getCategoryFolder(kategori: string): string {
         "Aki Basah": "basah",
         "Aki Kering (MF)": "mf",
         "Aki Hybrid": "hybrid",
+        "Aksesoris": "aksesoris",
         "Jasa": "jasa",
     }
     return categoryMap[kategori] || normalizeFileName(kategori)

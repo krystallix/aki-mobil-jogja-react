@@ -33,7 +33,7 @@ import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import html2canvas from "html2canvas-pro";
 import { QRCodeSVG } from "qrcode.react";
-import { formatDateWIB } from "@/lib/utils";
+import { formatDateWIB, shouldHideGaransi } from "@/lib/utils";
 
 type Transaction = {
     id: string;
@@ -513,11 +513,13 @@ export default function TransaksiPage() {
             if (item.garansi) {
                 const match = item.garansi.match(/(\d+)/);
                 if (match) {
-                    hasWarranty = true;
                     const months = parseInt(match[1]);
-                    const expiry = new Date(purchaseDate);
-                    expiry.setMonth(expiry.getMonth() + months);
-                    if (expiry > maxExpiry) maxExpiry = expiry;
+                    if (months > 0) {
+                        hasWarranty = true;
+                        const expiry = new Date(purchaseDate);
+                        expiry.setMonth(expiry.getMonth() + months);
+                        if (expiry > maxExpiry) maxExpiry = expiry;
+                    }
                 }
             }
         });
@@ -656,6 +658,7 @@ export default function TransaksiPage() {
         const match = item.garansi.match(/(\d+)/);
         if (!match) return null;
         const months = parseInt(match[1]);
+        if (months <= 0) return null;
         const startDate = new Date(createdAt);
         const endDate = new Date(startDate);
         endDate.setMonth(endDate.getMonth() + months);
@@ -1221,7 +1224,9 @@ export default function TransaksiPage() {
                                                                     <div className="flex items-start justify-between gap-2">
                                                                         <div>
                                                                             <p className="text-xs font-bold text-gray-900">{item.nama_produk}</p>
-                                                                            <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                                            {!shouldHideGaransi(item.garansi) && (
+                                                                                <p className="text-[11px] text-gray-500 mt-0.5">{item.garansi?.trim() ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                                            )}
                                                                         </div>
                                                                         <span className={`text-[8px] px-1 py-0.5 rounded font-black uppercase shrink-0 border ${item.kondisi === 'bekas' ? 'bg-neutral-100 border-neutral-300 text-neutral-700' : 'bg-primary/10 border-primary/20 text-primary'}`}>
                                                                             {item.kondisi || 'baru'}
@@ -1268,7 +1273,9 @@ export default function TransaksiPage() {
                                                                                         {item.kondisi || 'baru'}
                                                                                     </span>
                                                                                 </div>
-                                                                                <p className="text-xs text-gray-500 mt-0.5">{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                                                {!shouldHideGaransi(item.garansi) && (
+                                                                                    <p className="text-xs text-gray-500 mt-0.5">{item.garansi?.trim() ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</p>
+                                                                                )}
                                                                             </td>
                                                                             <td className="py-4 px-4 text-sm text-center font-medium">{item.qty}</td>
                                                                             <td className="py-4 px-4 text-sm text-right font-medium">{formatRupiah(item.subtotal / (item.qty || 1))}</td>
@@ -1445,11 +1452,13 @@ export default function TransaksiPage() {
                                     {formItems.map((item, idx) => (
                                         <tr key={idx} style={{ borderTop: '1px solid #f3f4f6' }}>
                                             <td style={{ padding: '16px' }}>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: shouldHideGaransi(item.garansi) ? '0' : '4px' }}>
                                                     <span style={{ fontWeight: 700, color: '#111827' }}>{item.nama_produk}</span>
                                                     <span style={{ fontSize: '8px', padding: '2px 4px', borderRadius: '3px', fontWeight: 900, textTransform: 'uppercase', border: '1px solid', background: item.kondisi === 'bekas' ? '#f5f5f5' : '#0a0a0a', borderColor: item.kondisi === 'bekas' ? '#d4d4d4' : '#0a0a0a', color: item.kondisi === 'bekas' ? '#404040' : '#ffffff' }}>{item.kondisi || 'baru'}</span>
                                                 </div>
-                                                <span style={{ fontSize: '12px', color: '#6b7280' }}>{item.garansi ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</span>
+                                                {!shouldHideGaransi(item.garansi) && (
+                                                    <span style={{ fontSize: '12px', color: '#6b7280' }}>{item.garansi?.trim() ? `Garansi: ${item.garansi}` : 'Tanpa garansi'}</span>
+                                                )}
                                             </td>
                                             <td style={{ padding: '16px', textAlign: 'center', fontWeight: 500 }}>{item.qty}</td>
                                             <td style={{ padding: '16px', textAlign: 'right', fontWeight: 500 }}>{formatRupiah(item.subtotal / (item.qty || 1))}</td>
